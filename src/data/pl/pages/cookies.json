@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Cookies",
+    "description": "Jak Blade Barbershop używa plików cookies na tej stronie."
+  },
+  "label": "Cookies",
+  "tagline": "Prawne",
+  "title": "Pliki cookies.",
+  "lead": "Ta strona wyjaśnia, jakich plików cookies i podobnych technologii używa serwis i jak możesz nimi zarządzać.",
+  "sections": [
+    {
+      "heading": "Czym są pliki cookies",
+      "body": "Pliki cookies to małe pliki tekstowe, które strona zapisuje w przeglądarce. Podobnie działają inne technologie, na przykład pamięć lokalna przeglądarki. Dzięki nim strona pamięta ustawienia między podstronami i wizytami."
+    },
+    {
+      "heading": "Pliki niezbędne",
+      "body": "Strona korzysta tylko z danych technicznych potrzebnych do działania i płynnego przechodzenia między podstronami. Nie identyfikują Cię i nie wymagają zgody. Wybory w formularzu rezerwacji nie są zapisywane w przeglądarce."
+    },
+    {
+      "heading": "Analityka i marketing",
+      "body": "Nie używamy plików cookies analitycznych, reklamowych ani śledzących z mediów społecznościowych. Jeśli dodamy takie narzędzia, pozostaną wyłączone, dopóki nie zaakceptujesz ich w banerze cookies, a ta strona je opisze."
+    },
+    {
+      "heading": "Usługi zewnętrzne",
+      "body": "Linki do Map Google i Instagrama prowadzą do serwisów, które zapisują własne pliki cookies na własnych zasadach. Nic z nich nie ładuje się, dopóki nie klikniesz linku."
+    },
+    {
+      "heading": "Zarządzanie cookies",
+      "body": "W ustawieniach przeglądarki możesz w każdej chwili usunąć zapisane pliki cookies i zablokować nowe. Zablokowanie danych niezbędnych może sprawić, że część strony nie zadziała poprawnie."
+    },
+    {
+      "heading": "Kontakt",
+      "body": "Pytania o pliki cookies wyślij na kontakt@blade-barber-gdynia.pl. Więcej o przetwarzaniu danych osobowych przeczytasz w polityce prywatności."
+    }
+  ]
+}

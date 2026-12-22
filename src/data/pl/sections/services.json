@@ -1,0 +1,76 @@
+{
+  "title": "Usługi i ceny, bez niespodzianek.",
+  "description": "Każda cena i czas są widoczne przed rezerwacją. Cena z listy to cena w fotelu.",
+  "link": {
+    "label": "Wszystkie usługi",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Strzyżenie męskie",
+      "description": "Strzyżenie, mycie i stylizacja. Od 80 zł, około 45 minut.",
+      "href": "/services/mens-haircut/",
+      "bookingId": "strzyzenie-meskie",
+      "image": {
+        "src": "/images/demo/cut-5.webp",
+        "alt": "Klasyczny przedziałek z boku",
+        "placeholder": "Zbliżenie klasycznego strzyżenia, 4:5."
+      }
+    },
+    {
+      "title": "Strzyżenie i broda",
+      "description": "Pełny zestaw: strzyżenie i broda ukształtowana do twarzy. Około 75 minut.",
+      "href": "/services/haircut-and-beard/",
+      "bookingId": "strzyzenie-broda",
+      "image": {
+        "src": "/images/demo/cut-beard.webp",
+        "alt": "Low fade z teksturą na górze, widok z boku",
+        "placeholder": "Zbliżenie brody, 4:5."
+      }
+    },
+    {
+      "title": "Trymowanie brody",
+      "description": "Kształtowanie i przycinanie, na końcu olejek. Około 30 minut.",
+      "href": "/services/",
+      "bookingId": "trymowanie-brody",
+      "image": {
+        "src": "/images/demo/cut-2.webp",
+        "alt": "Pełna broda, widok z profilu",
+        "placeholder": "Trymowanie brody, 4:3."
+      }
+    },
+    {
+      "title": "Golenie brzytwą",
+      "description": "Brzytwa, gorące ręczniki i spokojny rytuał. Około 40 minut.",
+      "href": "/services/hot-towel-shave/",
+      "bookingId": "golenie-brzytwa",
+      "image": {
+        "src": "/images/demo/cut-4.webp",
+        "alt": "Golenie brzytwą na gorąco, piana i ręcznik",
+        "placeholder": "Golenie brzytwą, 4:3."
+      }
+    },
+    {
+      "title": "Strzyżenie maszynką",
+      "description": "Jedna długość na całej głowie albo fade maszynką. Około 30 minut.",
+      "href": "/services/",
+      "bookingId": "strzyzenie-maszynka",
+      "image": {
+        "src": "/images/demo/cut-6.webp",
+        "alt": "Buzz cut z ostrą linią konturu",
+        "placeholder": "Fade maszynką, 4:3."
+      }
+    },
+    {
+      "title": "Strzyżenie dziecięce",
+      "description": "Dla dzieci do 12 lat. Spokojnie i szybko, około 30 minut.",
+      "href": "/services/",
+      "bookingId": "strzyzenie-dziecko",
+      "image": {
+        "src": "/images/demo/child-haircut.webp",
+        "alt": "Strzyżenie dziecka w salonie",
+        "placeholder": "Strzyżenie dziecięce, 4:3."
+      }
+    }
+  ]
+}

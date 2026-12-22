@@ -1,0 +1,70 @@
+{
+  "title": "Find the shop on Świętojańska street.",
+  "description": "A short walk from Gdynia Główna station, on the main street of the city centre.",
+  "address": {
+    "street": "ul. Świętojańska 24",
+    "zipCode": "81-391",
+    "city": "Gdynia"
+  },
+  "mapHref": "https://www.google.com/maps/search/?api=1&query=Blade%20Barbershop%2C%20ul.%20%C5%9Awi%C4%99toja%C5%84ska%2024%2C%2081-391%20Gdynia",
+  "todayLabel": "Today",
+  "closedLabel": "Closed",
+  "hours": [
+    {
+      "day": "Monday",
+      "short": "Mon",
+      "open": "9:00 to 20:00"
+    },
+    {
+      "day": "Tuesday",
+      "short": "Tue",
+      "open": "9:00 to 20:00"
+    },
+    {
+      "day": "Wednesday",
+      "short": "Wed",
+      "open": "9:00 to 20:00"
+    },
+    {
+      "day": "Thursday",
+      "short": "Thu",
+      "open": "9:00 to 20:00"
+    },
+    {
+      "day": "Friday",
+      "short": "Fri",
+      "open": "9:00 to 20:00"
+    },
+    {
+      "day": "Saturday",
+      "short": "Sat",
+      "open": "9:00 to 16:00"
+    },
+    {
+      "day": "Sunday",
+      "short": "Sun",
+      "closed": true
+    }
+  ],
+  "transit": [
+    {
+      "icon": "train",
+      "title": "By train",
+      "text": "Gdynia Główna station, 7 minutes on foot along Świętojańska street."
+    },
+    {
+      "icon": "car",
+      "title": "By car",
+      "text": "Paid parking along the street and an underground car park nearby."
+    },
+    {
+      "icon": "chair",
+      "title": "Step-free entrance",
+      "text": "The entrance is at street level, with no steps."
+    }
+  ],
+  "image": {
+    "src": "/images/demo/interior-1.webp",
+    "alt": "Barbershop interior with chairs and a window onto a tenement building"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "seo": {
+    "title": "Services and prices | Blade Barbershop, Gdynia",
+    "description": "Men's haircuts, beard trims, hot towel shaves and children's cuts in Gdynia. Prices and times in one list."
+  },
+  "label": "Services",
+  "heroImage": {
+    "alt": "Low fade with a textured top, side view"
+  },
+  "tagline": "Services",
+  "title": "Prices and times, in one list.",
+  "lead": "Pick a single service or bundle a haircut with a beard. Every price is shown before you book.",
+  "sections": [
+    {
+      "heading": "Men's haircut, 80 zł",
+      "body": "About 45 minutes. A cut, wash and styling with a barber of your choice."
+    },
+    {
+      "heading": "Haircut and beard, 130 zł",
+      "body": "About 75 minutes. The full set for the whole face."
+    },
+    {
+      "heading": "Beard trim, 60 zł",
+      "body": "About 30 minutes. Shaping and trimming with oil at the end."
+    },
+    {
+      "heading": "Hot towel shave, 90 zł",
+      "body": "About 40 minutes. A straight razor and hot towels."
+    },
+    {
+      "heading": "Clipper cut, 60 zł",
+      "body": "About 30 minutes. One length or a fade with the clippers."
+    },
+    {
+      "heading": "Children's haircut to 12 years, 60 zł",
+      "body": "About 30 minutes. A calm cut for children up to 12 years old."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  }
+}

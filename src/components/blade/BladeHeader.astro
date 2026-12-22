@@ -1,0 +1,162 @@
+---
+// Nawigacja Blade: przezroczysta na ciemnym hero, po przewinięciu dostaje tło
+// ciepłej czerni i linię brzytwy (klasa is-solid z scripts/blade.ts).
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute, routePath } from '@/i18n/routes';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import BladeLogo from './BladeLogo.astro';
+import BladeIcon from './BladeIcon.astro';
+
+const locale = getLocale(Astro);
+const { header } = getContent(locale);
+const route = currentRoute(Astro.url);
+const here = route ? routePath(route.id, locale) : Astro.url.pathname;
+const home = routePath('home', locale);
+// Kotwice na stronie głównej nie są „aktywną stroną”.
+const isActive = (href: string) => !href.includes('#') && href !== home && here.startsWith(href);
+---
+
+<header class="blade-bar" data-blade-bar>
+  <div class="blade-wrap blade-bar__inner">
+    <BladeLogo />
+    <nav class="blade-bar__nav" aria-label={header.aria.navMain}>
+      <ul>
+        {header.items.map((item) => (
+          <li>
+            <a href={item.href} class:list={['blade-bar__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="blade-bar__actions">
+      <div class="blade-bar__lang">
+        <LanguageSwitcher tone="dark" />
+      </div>
+      <a class="blade-btn blade-btn--sm blade-bar__cta" href={header.cta.href}>
+        <span>{header.cta.label}</span>
+        <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+      </a>
+      <button type="button" class="blade-bar__menu" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+        <BladeIcon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .blade-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    color: var(--blade-cream);
+    transition: background-color 0.4s var(--blade-ease), box-shadow 0.4s var(--blade-ease);
+  }
+
+  .blade-bar:global(.is-solid) {
+    background: rgb(23 20 15 / 0.94);
+    box-shadow: 0 1px 0 var(--blade-line);
+    backdrop-filter: saturate(1.2) blur(8px);
+  }
+
+  .blade-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: var(--blade-bar-h);
+  }
+
+  .blade-bar__nav {
+    display: none;
+    margin-left: auto;
+  }
+
+  .blade-bar__nav ul {
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .blade-bar__link {
+    position: relative;
+    display: inline-block;
+    padding-block: 0.5rem;
+    color: var(--blade-cream);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.98rem;
+  }
+
+  /* Podkreślenie jak cięcie: rośnie od lewej przy hover i zostaje przy aktywnym linku. */
+  .blade-bar__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.2rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--blade-ease);
+  }
+
+  .blade-bar__link:hover::after,
+  .blade-bar__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .blade-bar__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: auto;
+  }
+
+  .blade-bar__lang,
+  .blade-bar__cta {
+    display: none;
+  }
+
+  .blade-bar__menu {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid var(--blade-line);
+    background: rgb(23 20 15 / 0.5);
+    color: var(--blade-cream);
+    cursor: pointer;
+  }
+
+  .blade-bar__menu :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  @media (min-width: 640px) {
+    .blade-bar__cta {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .blade-bar__nav,
+    .blade-bar__lang {
+      display: block;
+    }
+
+    .blade-bar__actions {
+      margin-left: 0;
+    }
+
+    .blade-bar__menu {
+      display: none;
+    }
+  }
+</style>

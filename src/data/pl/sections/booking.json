@@ -1,0 +1,27 @@
+{
+  "title": "Zarezerwuj w trzech krokach.",
+  "description": "Wybierz barbera, usługę i godzinę. Potwierdzimy wizytę telefonicznie albo mailowo.",
+  "steps": {
+    "barber": "Barber",
+    "service": "Usługa",
+    "time": "Godzina"
+  },
+  "anyBarber": "Dowolny barber",
+  "noSlots": "Brak wolnych godzin w tym dniu.",
+  "summaryTitle": "Twoja wizyta",
+  "summaryBarber": "Barber",
+  "summaryService": "Usługa",
+  "summaryTime": "Godzina",
+  "summaryDuration": "Czas",
+  "summaryTotal": "Cena",
+  "summaryEmpty": "Wybierz barbera, usługę i godzinę, a zobaczysz podsumowanie.",
+  "minutesLabel": "min",
+  "dayLabels": [
+    "Dziś",
+    "Jutro"
+  ],
+  "nextButton": "Dalej",
+  "backButton": "Wstecz",
+  "submitButton": "Potwierdź wizytę",
+  "dataNote": "Rezerwacja online rusza wkrótce, więc zadzwoń, żeby potwierdzić termin."
+}

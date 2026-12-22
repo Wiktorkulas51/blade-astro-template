@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Strzyżenie i broda w Gdyni | Blade Barbershop",
+    "description": "Strzyżenie i broda w Gdyni za 130 zł, około 75 minut. Pełny zestaw u jednego barbera."
+  },
+  "label": "Strzyżenie i broda",
+  "heroImage": {
+    "alt": "Low fade z teksturą na górze, widok z boku",
+    "note": "130 zł, około 75 minut"
+  },
+  "tagline": "Usługi, strzyżenie i broda",
+  "title": "Cała twarz ukształtowana w jednej wizycie.",
+  "lead": "Strzyżenie i broda robione przez tego samego barbera, więc linie się zgrywają i kształt trzyma się tygodniami.",
+  "sections": [
+    {
+      "heading": "Konsultacja",
+      "body": "Barber ogląda włosy i brodę, a Wy uzgadniacie długość i kształt przed pierwszym cięciem."
+    },
+    {
+      "heading": "Strzyżenie i broda",
+      "body": "Najpierw strzyżenie, potem kształtowanie brody maszynką i nożyczkami, z ostrą linią szyi."
+    },
+    {
+      "heading": "Wykończenie",
+      "body": "Olejek do brody i kontrola w lustrze. Cena 130 zł, wizyta trwa około 75 minut."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  },
+  "bookingId": "strzyzenie-broda",
+  "recommendedBarber": "jakub",
+  "recommendedNote": "Jakub zajmuje się głównie brodami i trymowaniem, więc dopasuje brodę do strzyżenia.",
+  "processTitle": "Przebieg wizyty",
+  "includes": [
+    "Konsultacja przed cięciem",
+    "Kształtowanie brody maszynką i nożyczkami",
+    "Wykończenie olejkiem do brody"
+  ]
+}

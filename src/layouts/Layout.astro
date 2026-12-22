@@ -1,0 +1,93 @@
+---
+import fontStyles from '@styles/fonts.css?inline';
+import fontLatinUrl from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import fontLatinExtUrl from '@fontsource-variable/figtree/files/figtree-latin-ext-wght-normal.woff2?url';
+import fontDisplayUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2?url';
+import fontDisplayExtUrl from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-standard-normal.woff2?url';
+import { SITE_URL } from '../../site.config.mjs';
+import { getContent } from '@data';
+import { defaultLocale, getLocale, localeMeta } from '@/i18n/config';
+import { alternates, currentRoute, routePath } from '@/i18n/routes';
+import BladeHeader from '@components/blade/BladeHeader.astro';
+import BladeDrawer from '@components/blade/BladeDrawer.astro';
+import BladeFooter from '@components/blade/BladeFooter.astro';
+import BookBar from '@components/blade/BookBar.astro';
+import '@styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const locale = getLocale(Astro);
+const { seo } = getContent(locale);
+const route = currentRoute(Astro.url);
+// Wersje językowe tej samej strony dla wyszukiwarek.
+const languageAlternates = route ? alternates(route.id) : [];
+
+const {
+  title = seo.defaultTitle,
+  description = seo.defaultDescription,
+  canonical = Astro.url.pathname,
+  ogImage = seo.defaultOgImage,
+  noindex = !seo.index,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonical, SITE_URL).toString();
+// hreflang liczony z tej samej ścieżki bazowej co canonical (Astro.url.pathname ją zawiera).
+const pageUrl = (href: string) => new URL(`${import.meta.env.BASE_URL.replace(/\/$/, '')}${href}`, SITE_URL).toString();
+const robots = noindex ? 'noindex, nofollow' : `${seo.index ? 'index' : 'noindex'},${seo.follow ? 'follow' : 'nofollow'}`;
+const ogImageUrl = new URL(ogImage, SITE_URL).toString();
+---
+
+<!doctype html>
+<html lang={localeMeta[locale].hreflang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!-- Keep font faces outside stylesheets that Vite replaces during startup. -->
+    <style is:inline data-font-faces set:html={fontStyles} />
+    <link rel="preload" href={fontLatinUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatinExtUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplayUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontDisplayExtUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href={`${import.meta.env.BASE_URL.replace(/[/]$/, '')}/favicon.ico`} sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/[/]$/, '')}/favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL.replace(/[/]$/, '')}/apple-touch-icon.png`} />
+    {languageAlternates.map((item) => (
+      <link rel="alternate" hreflang={localeMeta[item.locale].hreflang} href={pageUrl(item.href)} />
+    ))}
+    {languageAlternates[0] && <link rel="alternate" hreflang="x-default" href={pageUrl(routePath(route!.id, defaultLocale))} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={localeMeta[locale].ogLocale} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="blade-page">
+    <BladeHeader />
+    <BladeDrawer />
+    <main id="main-content">
+      <slot />
+    </main>
+    <BladeFooter />
+    <BookBar />
+    <script>
+      import '../scripts/smooth-scroll';
+      import '../scripts/accordion';
+      import '../scripts/drawer';
+      import '../scripts/blade';
+    </script>
+  </body>
+</html>

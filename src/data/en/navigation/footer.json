@@ -1,0 +1,97 @@
+{
+  "about": "A barbershop on Świętojańska street in Gdynia. Haircuts, beards and shaves by four barbers, with prices and times shown before you book.",
+  "contactTitle": "Contact",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Services",
+      "links": [
+        {
+          "label": "Men's haircut",
+          "href": "/services/mens-haircut/"
+        },
+        {
+          "label": "Haircut and beard",
+          "href": "/services/haircut-and-beard/"
+        },
+        {
+          "label": "Hot towel shave",
+          "href": "/services/hot-towel-shave/"
+        }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        {
+          "label": "Barbers",
+          "href": "/barbers/"
+        },
+        {
+          "label": "Gallery",
+          "href": "/gallery/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Seasonal news",
+    "description": "New products and new barbers, a few times a year.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Book in a minute",
+    "title": "Ready for a cut?",
+    "description": "Pick a barber, a service and a time. The chair is waiting.",
+    "ctaLabel": "Book now",
+    "ctaHref": "/#booking",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Barber chair in the shop"
+  }
+}

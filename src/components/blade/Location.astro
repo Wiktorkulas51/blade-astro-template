@@ -1,0 +1,230 @@
+---
+// Lokalizacja: zdjęcie wnętrza, adres, godziny z wyróżnionym dzisiejszym dniem i dojazd.
+// Dzisiejszy dzień zaznacza skrypt w przeglądarce, bo strona jest statyczna.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { location, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<section class="blade-section b-location" id="location">
+  <div class="blade-wrap b-location__grid">
+    <figure class="b-location__photo">
+      <img src={location.image.src} alt={location.image.alt} width="1600" height="900" loading="lazy" decoding="async" />
+    </figure>
+
+    <div class="b-location__body">
+      <h2 class="blade-h2 b-location__title">{noOrphans(location.title)}</h2>
+      <p class="blade-lead">{location.description}</p>
+
+      <address class="b-location__address">
+        <span>{location.address.street}</span>
+        <span>{location.address.zipCode} {location.address.city}</span>
+      </address>
+
+      <div class="b-location__actions">
+        <a class="blade-btn" href={location.mapHref} target="_blank" rel="noopener">
+          <span>{t('blade.directions')}</span>
+          <span class="blade-btn__dot"><BladeIcon name="pin" /></span>
+        </a>
+        <a class="b-location__phone" href={phoneHref}><BladeIcon name="phone" />{company.phone}</a>
+      </div>
+
+      <table class="b-location__hours" data-blade-hours>
+        <tbody>
+          {location.hours.map((row, index) => (
+            <tr data-weekday={(index + 1) % 7}>
+              <th scope="row">
+                {row.day}
+                <span class="b-location__today">{location.todayLabel}</span>
+              </th>
+              <td>{row.closed ? location.closedLabel : row.open}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <ul class="b-location__transit">
+        {location.transit.map((item) => (
+          <li>
+            <span class="b-location__icon"><BladeIcon name={item.icon as 'train' | 'car' | 'chair'} /></span>
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  function markToday() {
+    const day = new Date().getDay();
+    document.querySelectorAll('[data-blade-hours] tr').forEach((row) => {
+      row.classList.toggle('is-today', row.getAttribute('data-weekday') === String(day));
+    });
+  }
+  document.addEventListener('astro:page-load', markToday);
+  markToday();
+</script>
+
+<style>
+  .b-location {
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-location__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .b-location__photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--blade-radius-lg);
+    aspect-ratio: 4 / 3;
+  }
+
+  .b-location__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .b-location__body {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+
+  .b-location__title {
+    font-size: var(--blade-step-3);
+  }
+
+  .b-location__address {
+    display: grid;
+    font-style: normal;
+    font-family: var(--blade-font-display);
+    font-weight: 650;
+    font-stretch: 88%;
+    font-size: var(--blade-step-2);
+    line-height: 1.15;
+  }
+
+  .b-location__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .b-location__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--blade-cream);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .b-location__phone :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .b-location__hours {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--blade-step--1);
+  }
+
+  .b-location__hours th,
+  .b-location__hours td {
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--blade-line);
+    text-align: left;
+    font-weight: 500;
+  }
+
+  .b-location__hours td {
+    text-align: right;
+    color: var(--blade-cream-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b-location__today {
+    display: none;
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--blade-bottle);
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .b-location__hours tr:global(.is-today) th,
+  .b-location__hours tr:global(.is-today) td {
+    color: var(--blade-cream);
+    font-weight: 700;
+  }
+
+  .b-location__hours tr:global(.is-today) .b-location__today {
+    display: inline-block;
+  }
+
+  .b-location__transit {
+    display: grid;
+    gap: 1rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .b-location__transit li {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .b-location__icon {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--blade-line);
+  }
+
+  .b-location__icon :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .b-location__transit p {
+    margin: 0.15rem 0 0;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step--1);
+  }
+
+  @media (min-width: 1024px) {
+    .b-location__grid {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4.5rem;
+      align-items: start;
+    }
+
+    .b-location__photo {
+      position: sticky;
+      top: calc(var(--blade-bar-h) + 2rem);
+      aspect-ratio: 4 / 5;
+    }
+  }
+</style>

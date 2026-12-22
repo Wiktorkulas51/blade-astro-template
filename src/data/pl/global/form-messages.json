@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Wyślij zapytanie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy zapytanie",
+  "loadingMessage": "Chwilę poczekaj.",
+  "successTitle": "Zapytanie przyjęte",
+  "errorTitle": "Nie udało się wysłać zapytania",
+  "resetLabel": "Wyślij kolejne zapytanie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Potwierdzimy wizytę telefonicznie albo mailowo.",
+  "errorMessage": "Coś poszło nie tak. Zadzwoń do nas albo spróbuj później.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, akceptujesz politykę prywatności.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zadaj pytanie",
+  "intro": "Nie wiesz, która fryzura Ci pasuje? Napisz, a odpowiemy w ciągu jednego dnia roboczego.",
+  "endpoint": "",
+  "demoMessage": "Formularz nie wysyła jeszcze wiadomości, więc zadzwoń do nas z pytaniem.",
+  "serviceField": {
+    "name": "service",
+    "label": "Usługa",
+    "placeholder": "Wybierz usługę",
+    "otherOption": "Coś innego"
+  },
+  "rodoConsent": "Wyrażam zgodę na przetwarzanie danych w celu odpowiedzi na moje pytanie, zgodnie z",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię",
+      "type": "text",
+      "required": true,
+      "placeholder": "Michał",
+      "autoComplete": "given-name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 500 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": true,
+      "placeholder": "michal.nowak@poczta.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Wiadomość",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Napisz, czego potrzebujesz.",
+      "rows": 5
+    }
+  ]
+}

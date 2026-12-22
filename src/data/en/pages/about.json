@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Our barbers | Blade Barbershop, Gdynia",
+    "description": "Four barbers of Blade Barbershop in Gdynia, with their specialties and years of experience."
+  },
+  "label": "Barbers",
+  "heroImage": {
+    "alt": "Barbershop interior with chairs and a window onto a tenement building",
+    "note": "Nine years on Świętojańska"
+  },
+  "tagline": "Barbers",
+  "title": "The people behind the chair.",
+  "lead": "Four barbers, one shop and a simple rule: you leave with the cut you asked for.",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "body": "Blade Barbershop has cut hair on Świętojańska street in Gdynia since 2017. Tomasz, Kamil, Bartosz and Jakub work here full time and each of them has a clear specialty."
+    },
+    {
+      "heading": "How we work",
+      "body": "Before the first cut we ask what you want, look at your hair and talk through the options. We do not start with the clippers before you agree on the plan."
+    },
+    {
+      "heading": "What we promise",
+      "body": "The price shown in the booking is the price you pay. If you are not happy with the result, we fix it during the same visit, at no extra charge."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  }
+}

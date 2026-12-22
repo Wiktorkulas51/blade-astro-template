@@ -1,0 +1,196 @@
+---
+// Formularz pytania na stronie kontaktu. Bez checkboxa zgody: informacja o zgodzie stoi
+// nad przyciskiem. Walidacja lokalna, dane nie są wysyłane (notka pod przyciskiem).
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import BladeIcon from './BladeIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages, services } = getContent(locale);
+const fields = formMessages.defaultFields;
+const serviceField = formMessages.serviceField;
+const privacyHref = routePath('privacy-policy', locale);
+---
+
+<form class="b-form" data-blade-form novalidate>
+  <h2 class="blade-h3">{formMessages.heading}</h2>
+  <p class="blade-muted b-form__intro">{formMessages.intro}</p>
+
+  <div class="b-form__fields">
+    {fields.map((field) => (
+      <label class:list={['b-form__field', field.type === 'textarea' && 'b-form__field--wide']}>
+        <span>{field.label}{field.required && <span aria-hidden="true"> *</span>}</span>
+        {field.type === 'textarea' ? (
+          <textarea name={field.name} rows="4" required={field.required} placeholder={field.placeholder}></textarea>
+        ) : (
+          <input type={field.type as astroHTML.JSX.HTMLInputTypeAttribute} name={field.name} required={field.required} placeholder={field.placeholder} autocomplete={field.autoComplete} />
+        )}
+      </label>
+    ))}
+    {serviceField && (
+      <label class="b-form__field b-form__field--wide">
+        <span>{serviceField.label}</span>
+        <select name={serviceField.name}>
+          <option value="">{serviceField.placeholder}</option>
+          {services.items.map((item) => <option>{item.title}</option>)}
+          <option>{serviceField.otherOption}</option>
+        </select>
+      </label>
+    )}
+  </div>
+
+  <p class="b-form__consent">
+    {t('blade.bookingConsentBefore')} <a href={privacyHref}>{t('blade.bookingConsentLink')}</a>.
+  </p>
+  <p class="b-form__error" data-form-error role="alert"></p>
+  <button type="submit" class="blade-btn">
+    <span>{formMessages.submitLabel}</span>
+    <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+  </button>
+
+  <div class="b-form__done" data-form-done hidden>
+    <span class="b-form__done-icon" aria-hidden="true"><BladeIcon name="check" /></span>
+    <p><strong>{formMessages.successTitle}</strong> {formMessages.demoMessage ?? formMessages.successMessage}</p>
+  </div>
+</form>
+
+<script>
+  function bindForms() {
+    document.querySelectorAll<HTMLFormElement>('[data-blade-form]').forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = '1';
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const error = form.querySelector<HTMLElement>('[data-form-error]')!;
+        const invalid = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].filter((el) => {
+          const bad = !el.checkValidity() || (el.required && !el.value.trim());
+          el.setAttribute('aria-invalid', String(bad));
+          return bad;
+        });
+        if (invalid.length) {
+          error.textContent = invalid.map((el) => el.closest('label')?.querySelector('span')?.textContent?.replace('*', '').trim()).join(', ');
+          invalid[0].focus();
+          return;
+        }
+        error.textContent = '';
+        form.querySelector<HTMLElement>('[data-form-done]')!.hidden = false;
+        form.reset();
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', bindForms);
+  bindForms();
+</script>
+
+<style>
+  .b-form {
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: var(--blade-radius-lg);
+    background: var(--blade-ink-raised);
+    box-shadow: 0 0 0 1px var(--blade-line);
+  }
+
+  .b-form__intro {
+    margin: 0.75rem 0 1.75rem;
+  }
+
+  .b-form__fields {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .b-form__field {
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-form__field input,
+  .b-form__field textarea,
+  .b-form__field select {
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--blade-line);
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+    font: 500 1rem var(--blade-font-body);
+  }
+
+  .b-form__field textarea {
+    resize: vertical;
+  }
+
+  .b-form__field ::placeholder {
+    color: #7d7364;
+  }
+
+  .b-form__field [aria-invalid="true"] {
+    border-color: #e08a6d;
+  }
+
+  .b-form__consent {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.82rem;
+    color: var(--blade-cream-soft);
+  }
+
+  .b-form__consent a {
+    color: var(--blade-cream);
+  }
+
+  .b-form__error {
+    min-height: 1.25rem;
+    margin: 0 0 0.75rem;
+    color: #f0a58a;
+    font-size: var(--blade-step--1);
+  }
+
+  .b-form__done {
+    display: flex;
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--blade-radius);
+    background: var(--blade-bottle);
+  }
+
+  .b-form__done[hidden] {
+    display: none;
+  }
+
+  .b-form__done p {
+    margin: 0;
+  }
+
+  .b-form__done-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--blade-cream);
+    color: var(--blade-bottle);
+  }
+
+  .b-form__done-icon :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  @media (min-width: 720px) {
+    .b-form__fields {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .b-form__field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

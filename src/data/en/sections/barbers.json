@@ -1,0 +1,34 @@
+{
+  "title": "Four barbers, four styles.",
+  "description": "Choose the barber whose cuts you like. You can book with the same person every time.",
+  "freeTodayLabel": "Free today",
+  "nextFreeLabel": "Next free slot",
+  "bookLabel": "Book with",
+  "items": [
+    {
+      "id": "tomasz",
+      "name": "Tomasz",
+      "specialty": "Classic cuts and pompadour",
+      "experience": "11 years in the trade"
+    },
+    {
+      "id": "kamil",
+      "name": "Kamil",
+      "specialty": "Fades and clipper cuts",
+      "experience": "6 years in the trade"
+    },
+    {
+      "id": "bartosz",
+      "name": "Bartosz",
+      "specialty": "Hot towel straight razor shaves",
+      "experience": "9 years in the trade"
+    },
+    {
+      "id": "jakub",
+      "name": "Jakub",
+      "specialty": "Beards and beard trims",
+      "experience": "4 years in the trade"
+    }
+  ],
+  "recommendedLabel": "Recommended barber"
+}

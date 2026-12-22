@@ -1,0 +1,40 @@
+{
+  "title": "Z fotela, nie z katalogu.",
+  "description": "Strzyżenia i brody wykonane w zakładzie w tym sezonie.",
+  "cta": {
+    "label": "Umów na tę fryzurę",
+    "href": "/#booking"
+  },
+  "items": [
+    {
+      "src": "/images/demo/cut-1.webp",
+      "alt": "Low fade z teksturą na górze, widok z boku",
+      "caption": "Low fade z teksturą"
+    },
+    {
+      "src": "/images/demo/cut-2.webp",
+      "alt": "Pełna broda, widok z profilu",
+      "caption": "Pełna broda z profilu"
+    },
+    {
+      "src": "/images/demo/cut-3.webp",
+      "alt": "Crop francuski",
+      "caption": "Crop francuski"
+    },
+    {
+      "src": "/images/demo/cut-4.webp",
+      "alt": "Golenie brzytwą na gorąco, piana i ręcznik",
+      "caption": "Golenie na gorąco"
+    },
+    {
+      "src": "/images/demo/cut-5.webp",
+      "alt": "Klasyczny przedziałek z boku",
+      "caption": "Klasyczny przedziałek"
+    },
+    {
+      "src": "/images/demo/cut-6.webp",
+      "alt": "Buzz cut z ostrą linią konturu",
+      "caption": "Buzz cut z ostrą linią"
+    }
+  ]
+}

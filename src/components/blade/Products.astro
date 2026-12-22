@@ -1,0 +1,143 @@
+---
+// Kosmetyki do kupienia w salonie: trzy produkty na kremowych kaflach, cena przy nazwie.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+
+const locale = getLocale(Astro);
+const { products } = getContent(locale);
+---
+
+<section class="blade-section b-products" id="products">
+  <div class="blade-wrap b-products__grid">
+    <div class="b-products__head">
+      <h2 class="blade-h2">{noOrphans(products.title)}</h2>
+      <p class="blade-lead">{products.description}</p>
+    </div>
+
+    <ul class="b-products__list">
+      {products.items.map((item) => (
+        <li class="b-products__item">
+          <div class="b-products__shot">
+            <img src={item.image.src} alt={item.image.alt} width="800" height="800" loading="lazy" decoding="async" />
+          </div>
+          <div class="b-products__row">
+            <h3 class="b-products__name">{item.name}</h3>
+            <span class="b-products__price">{item.price}</span>
+          </div>
+          <p class="b-products__desc">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .b-products {
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-products__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .b-products__head {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+  }
+
+  .b-products__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(70%, 16rem);
+    gap: 1rem;
+    margin: 0 calc(var(--blade-gutter) * -1);
+    padding: 0 var(--blade-gutter) 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--blade-gutter);
+    scrollbar-width: none;
+  }
+
+  .b-products__item {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 720px) {
+    .b-products__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  .b-products__shot {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--blade-radius);
+    background: var(--blade-cream);
+  }
+
+  .b-products__shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--blade-ease);
+  }
+
+  .b-products__item:hover .b-products__shot img {
+    transform: scale(1.04) rotate(-1deg);
+  }
+
+  .b-products__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .b-products__name {
+    margin: 0;
+    font-family: var(--blade-font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: var(--blade-step-1);
+    line-height: 1.15;
+  }
+
+  .b-products__price {
+    flex: none;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b-products__desc {
+    margin: 0.35rem 0 0;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step--1);
+  }
+
+  @media (min-width: 1024px) {
+    .b-products__grid {
+      grid-template-columns: 0.75fr 2fr;
+      gap: 4rem;
+    }
+
+    .b-products__head {
+      position: sticky;
+      top: calc(var(--blade-bar-h) + 2rem);
+      align-self: start;
+    }
+
+    .b-products__head .blade-h2 {
+      font-size: var(--blade-step-3);
+    }
+  }
+</style>

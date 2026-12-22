@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Men's haircut in Gdynia | Blade Barbershop",
+    "description": "Men's haircut in Gdynia from 80 zł, about 45 minutes. A cut, wash and styling with a barber of your choice."
+  },
+  "label": "Men's haircut",
+  "heroImage": {
+    "alt": "Classic side part",
+    "note": "From 80 zł, about 45 minutes"
+  },
+  "tagline": "Services, men's haircut",
+  "title": "A haircut that fits your face and your week.",
+  "lead": "We look at the shape of your head and the way your hair grows, then cut it to a plan you can repeat at home.",
+  "sections": [
+    {
+      "heading": "Consultation",
+      "body": "The barber asks how much time you have for styling and what you want to change. Two minutes of talk saves a lot of regret."
+    },
+    {
+      "heading": "The cut",
+      "body": "Scissors, clippers or both, depending on the style. We cut dry for precision and check both sides in the mirror."
+    },
+    {
+      "heading": "Finish and price",
+      "body": "Wash and styling are included in the price of 80 zł. The price does not change during the visit."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  },
+  "bookingId": "strzyzenie-meskie",
+  "recommendedBarber": "tomasz",
+  "recommendedNote": "Tomasz has eleven years of classic cuts, so he is the right choice for a side part or a short crop.",
+  "processTitle": "How the visit goes",
+  "includes": [
+    "Consultation before the first cut",
+    "Wash and styling",
+    "Check in the mirror before you leave"
+  ]
+}

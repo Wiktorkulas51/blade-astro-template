@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Haircut and beard in Gdynia | Blade Barbershop",
+    "description": "Haircut and beard in Gdynia for 130 zł, about 75 minutes. The full set from one barber."
+  },
+  "label": "Haircut and beard",
+  "heroImage": {
+    "alt": "Low fade with a textured top, side view",
+    "note": "130 zł, about 75 minutes"
+  },
+  "tagline": "Services, haircut and beard",
+  "title": "The whole face, shaped in one visit.",
+  "lead": "A haircut and a beard cut by the same barber, so the lines match and the shape holds for weeks.",
+  "sections": [
+    {
+      "heading": "Consultation",
+      "body": "The barber looks at your hair and beard and agrees the length and the shape before the first cut."
+    },
+    {
+      "heading": "Haircut and beard",
+      "body": "The haircut is cut first, then the beard is shaped with clippers and scissors for a sharp neck line."
+    },
+    {
+      "heading": "Finish",
+      "body": "Beard oil and a check in the mirror. The price is 130 zł and the visit takes about 75 minutes."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  },
+  "bookingId": "strzyzenie-broda",
+  "recommendedBarber": "jakub",
+  "recommendedNote": "Jakub works mostly on beards and trims, so he can shape the beard to match the haircut.",
+  "processTitle": "How the visit goes",
+  "includes": [
+    "Consultation before the first cut",
+    "Beard shaping with clippers and scissors",
+    "Beard oil finish"
+  ]
+}

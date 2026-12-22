@@ -1,0 +1,34 @@
+{
+  "title": "Czterech barberów, cztery style.",
+  "description": "Wybierz barbera, którego strzyżenia Ci się podobają. Możesz umawiać się zawsze z tą samą osobą.",
+  "freeTodayLabel": "Dziś wolny",
+  "nextFreeLabel": "Najbliższy wolny termin",
+  "bookLabel": "Barber:",
+  "items": [
+    {
+      "id": "tomasz",
+      "name": "Tomasz",
+      "specialty": "Klasyczne strzyżenia i pompadour",
+      "experience": "11 lat w zawodzie"
+    },
+    {
+      "id": "kamil",
+      "name": "Kamil",
+      "specialty": "Fade i strzyżenia maszynką",
+      "experience": "6 lat w zawodzie"
+    },
+    {
+      "id": "bartosz",
+      "name": "Bartosz",
+      "specialty": "Golenie brzytwą na gorąco",
+      "experience": "9 lat w zawodzie"
+    },
+    {
+      "id": "jakub",
+      "name": "Jakub",
+      "specialty": "Brody i trymowanie",
+      "experience": "4 lata w zawodzie"
+    }
+  ],
+  "recommendedLabel": "Polecany barber"
+}

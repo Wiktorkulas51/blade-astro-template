@@ -1,0 +1,60 @@
+---
+// Strona usługi: nagłówek z ceną i czasem, przebieg wizyty z polecanym barberem,
+// rezerwacja z tą usługą już wybraną i pozostałe usługi jako wiersze.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import VisitSteps from '@components/blade/VisitSteps.astro';
+import Booking from '@components/blade/Booking.astro';
+import ServiceRows from '@components/blade/ServiceRows.astro';
+import { bookingData, getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+
+const serviceViews = {
+  'service-one': 'servicesServiceOnePage',
+  'service-two': 'servicesServiceTwoPage',
+  'service-three': 'servicesServiceThreePage',
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const content = getContent(locale);
+const { services, servicesPage, booking } = content;
+const page = content[serviceViews[Astro.props.service]];
+const featured = services.items.find((item) => item.href === routePath(Astro.props.service, locale));
+const bookingId = page.bookingId ?? featured?.bookingId;
+const data = bookingData.services.find((s) => s.id === bookingId);
+const facts = data
+  ? [
+      { label: booking.summaryTotal, value: `${data.price} zł` },
+      { label: booking.summaryDuration, value: `${data.durationMin} ${booking.minutesLabel}` },
+    ]
+  : [];
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHead
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+    facts={facts}
+    action={{ label: t('blade.pageGoBook'), href: '#booking' }}
+    image={featured?.image?.src ? { src: featured.image.src, alt: featured.image.alt } : undefined}
+  />
+  <VisitSteps
+    title={page.processTitle ?? page.label}
+    steps={page.sections}
+    image={{ src: '/images/demo/interior-2.webp', alt: '' }}
+    includes={page.includes}
+    barberId={page.recommendedBarber}
+    barberNote={page.recommendedNote}
+    serviceId={bookingId}
+  />
+  <Booking service={bookingId} barber={page.recommendedBarber} />
+  <ServiceRows />
+</Layout>

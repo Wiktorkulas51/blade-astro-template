@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Strzyżenie męskie w Gdyni | Blade Barbershop",
+    "description": "Strzyżenie męskie w Gdyni od 80 zł, około 45 minut. Strzyżenie, mycie i stylizacja u wybranego barbera."
+  },
+  "label": "Strzyżenie męskie",
+  "heroImage": {
+    "alt": "Klasyczny przedziałek z boku",
+    "note": "Od 80 zł, około 45 minut"
+  },
+  "tagline": "Usługi, strzyżenie męskie",
+  "title": "Strzyżenie pasujące do twarzy i tygodnia.",
+  "lead": "Patrzymy na kształt głowy i kierunek wzrostu włosów, a potem tniemy według planu, który powtórzysz w domu.",
+  "sections": [
+    {
+      "heading": "Konsultacja",
+      "body": "Barber pyta, ile masz czasu na stylizację i co chcesz zmienić. Dwie minuty rozmowy oszczędzają sporo żalu."
+    },
+    {
+      "heading": "Cięcie",
+      "body": "Nożyczki, maszynka albo jedno i drugie, zależnie od stylu. Tniemy na sucho dla precyzji i sprawdzamy obie strony w lustrze."
+    },
+    {
+      "heading": "Wykończenie i cena",
+      "body": "Mycie i stylizacja są w cenie 80 zł. Cena nie zmienia się w trakcie wizyty."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  },
+  "bookingId": "strzyzenie-meskie",
+  "recommendedBarber": "tomasz",
+  "recommendedNote": "Tomasz ma jedenaście lat doświadczenia w klasycznych strzyżeniach, więc dobrze prowadzi przedziałek i krótką fryzurę.",
+  "processTitle": "Przebieg wizyty",
+  "includes": [
+    "Konsultacja przed cięciem",
+    "Mycie i stylizacja",
+    "Kontrola w lustrze przed wyjściem"
+  ]
+}

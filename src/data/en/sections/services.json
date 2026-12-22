@@ -1,0 +1,76 @@
+{
+  "title": "Services and prices, with no surprises.",
+  "description": "Every price and time is shown before you book. The price in the list is the price in the chair.",
+  "link": {
+    "label": "All services",
+    "href": "/services/"
+  },
+  "items": [
+    {
+      "title": "Men's haircut",
+      "description": "Cut, wash and styling. From 80 zł, about 45 minutes.",
+      "href": "/services/mens-haircut/",
+      "bookingId": "strzyzenie-meskie",
+      "image": {
+        "src": "/images/demo/cut-5.webp",
+        "alt": "Classic side part",
+        "placeholder": "Close-up of a classic haircut, 4:5."
+      }
+    },
+    {
+      "title": "Haircut and beard",
+      "description": "The full set: a haircut and a beard shaped to the face. About 75 minutes.",
+      "href": "/services/haircut-and-beard/",
+      "bookingId": "strzyzenie-broda",
+      "image": {
+        "src": "/images/demo/cut-beard.webp",
+        "alt": "Low fade with a textured top, side view",
+        "placeholder": "Close-up of a beard, 4:5."
+      }
+    },
+    {
+      "title": "Beard trim",
+      "description": "Shaping and trimming with oil at the end. About 30 minutes.",
+      "href": "/services/",
+      "bookingId": "trymowanie-brody",
+      "image": {
+        "src": "/images/demo/cut-2.webp",
+        "alt": "Full beard, profile view",
+        "placeholder": "Beard trim in progress, 4:3."
+      }
+    },
+    {
+      "title": "Hot towel shave",
+      "description": "A straight razor, hot towels and a calm ritual. About 40 minutes.",
+      "href": "/services/hot-towel-shave/",
+      "bookingId": "golenie-brzytwa",
+      "image": {
+        "src": "/images/demo/cut-4.webp",
+        "alt": "Hot towel straight razor shave with lather",
+        "placeholder": "Straight razor shave, 4:3."
+      }
+    },
+    {
+      "title": "Clipper cut",
+      "description": "One length all over or a fade with the clippers. About 30 minutes.",
+      "href": "/services/",
+      "bookingId": "strzyzenie-maszynka",
+      "image": {
+        "src": "/images/demo/cut-6.webp",
+        "alt": "Buzz cut with a sharp outline",
+        "placeholder": "Clipper fade, 4:3."
+      }
+    },
+    {
+      "title": "Children's haircut",
+      "description": "For children up to 12 years old. Calm and quick, about 30 minutes.",
+      "href": "/services/",
+      "bookingId": "strzyzenie-dziecko",
+      "image": {
+        "src": "/images/demo/child-haircut.webp",
+        "alt": "Child getting a haircut",
+        "placeholder": "Children's haircut, 4:3."
+      }
+    }
+  ]
+}

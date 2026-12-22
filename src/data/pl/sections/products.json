@@ -1,0 +1,33 @@
+{
+  "title": "Kosmetyki z półki barberów.",
+  "description": "Te same produkty, których barberzy używają w fotelu. Kup je po wizycie.",
+  "items": [
+    {
+      "name": "Pomada do włosów",
+      "description": "Średnie utrwalenie, na bazie wody, łatwo się spłukuje.",
+      "price": "48 zł",
+      "image": {
+        "src": "/images/demo/product-1.webp",
+        "alt": "Słoiczek pomady do włosów"
+      }
+    },
+    {
+      "name": "Olejek do brody",
+      "description": "Cedr i bergamota, miękkie włosy pod brodą.",
+      "price": "55 zł",
+      "image": {
+        "src": "/images/demo/product-2.webp",
+        "alt": "Buteleczka olejku do brody"
+      }
+    },
+    {
+      "name": "Balsam po goleniu",
+      "description": "Uspokaja skórę po goleniu i nie szczypie.",
+      "price": "42 zł",
+      "image": {
+        "src": "/images/demo/product-3.webp",
+        "alt": "Tubka balsamu po goleniu"
+      }
+    }
+  ]
+}

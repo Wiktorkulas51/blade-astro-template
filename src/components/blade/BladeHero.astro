@@ -1,0 +1,365 @@
+---
+// Hero Blade: barber wycięty z tła stoi przed wielkim wordmarkiem BLADE, a nad nim
+// biegnie ta sama linia liter w samym obrysie, więc litery przecinają postać na wysokości
+// fartucha (nigdy twarzy). Karta obok prowadzi prosto do rezerwacji z wybranym barberem.
+import { bookingData, getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import BladeIcon from './BladeIcon.astro';
+import Wordmark from './Wordmark.astro';
+
+const locale = getLocale(Astro);
+const { hero, barbers, booking } = getContent(locale);
+const home = routePath('home', locale);
+
+// Najbliższe terminy: najpierw dzisiejsze, potem po godzinie.
+const free = bookingData.barbers
+  .map((b) => ({ ...b, name: barbers.items.find((item) => item.id === b.id)?.name ?? b.id }))
+  .sort((a, b) => a.nextFree.day - b.nextFree.day || a.nextFree.time.localeCompare(b.nextFree.time));
+const first = free[0];
+const dayLabel = (day: number) => booking.dayLabels[day] ?? booking.dayLabels.at(-1);
+---
+
+<section class="b-hero">
+  <div class="b-hero__glow" aria-hidden="true"></div>
+  <img
+    class="b-hero__figure"
+    src={hero.image.src}
+    alt=""
+    width="1024"
+    height="1536"
+    fetchpriority="high"
+    decoding="async"
+  />
+
+  <div class="blade-wrap b-hero__content">
+    <div class="b-hero__copy">
+      <h1 class="blade-display b-hero__title">{hero.title}</h1>
+      <p class="b-hero__lead">{hero.description}</p>
+      <div class="b-hero__actions">
+        <a class="blade-btn" href={hero.primaryCta.href}>
+          <span>{hero.primaryCta.label}</span>
+          <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+        </a>
+        <a class="b-hero__secondary" href={hero.secondaryCta.href}>{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+
+    <aside class="b-hero__slot" aria-label={hero.imageNote}>
+      <p class="b-hero__slot-label">{hero.imageNote}</p>
+      <a class="b-hero__slot-main" href={`${home}?barber=${first.id}#booking`}>
+        <span class="b-hero__slot-time">{dayLabel(first.nextFree.day)}, {first.nextFree.time}</span>
+        <span class="b-hero__slot-who">{barbers.bookLabel} {first.name}</span>
+        <span class="blade-round b-hero__slot-go"><BladeIcon name="arrow" /></span>
+      </a>
+      <ul class="b-hero__faces">
+        {free.map((b) => (
+          <li>
+            <a href={`${home}?barber=${b.id}#booking`} class="b-hero__face">
+              <img src={b.photo} alt="" width="96" height="96" loading="eager" />
+              <span class="b-hero__face-name">{b.name}</span>
+              {/* Without the removed status dot the day must be written out; screen readers hear "Free today" instead of the short visible label. */}
+              <span class="b-hero__face-time">
+                {b.nextFree.day === 0
+                  ? <><span aria-hidden="true">{dayLabel(0)}</span><span class="blade-sr">{barbers.freeTodayLabel}</span></>
+                  : dayLabel(b.nextFree.day)}{' '}{b.nextFree.time}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="b-hero__rating">
+        <span class="b-hero__stars" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => <BladeIcon name="star" />)}
+        </span>
+        <span><strong>{hero.rating.score}</strong> {hero.rating.label}</span>
+      </p>
+    </aside>
+  </div>
+
+  <div class="b-hero__word" aria-hidden="true">
+    <Wordmark class="b-hero__mark b-hero__mark--fill" />
+    <Wordmark class="b-hero__mark b-hero__mark--line" mode="line" />
+  </div>
+</section>
+
+<style>
+  .b-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    min-height: 100svh;
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+  }
+
+  /* Ciepła poświata lampy za postacią: jedyne miejsce, gdzie pojawia się kolor lampy. */
+  .b-hero__glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(30% 44% at 53% 30%, rgb(201 138 75 / 0.32), transparent 70%),
+      radial-gradient(70% 45% at 50% 100%, rgb(31 77 58 / 0.6), transparent 75%);
+  }
+
+  .b-hero__figure {
+    position: absolute;
+    z-index: 2;
+    left: 55%;
+    bottom: 0;
+    height: min(calc(100% - var(--blade-bar-h) - 1.5rem), 64rem);
+    width: auto;
+    translate: -50% 0;
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.55));
+    pointer-events: none;
+  }
+
+  .b-hero__content {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 2rem;
+    padding-top: calc(var(--blade-bar-h) + clamp(1rem, 3vh, 2.5rem));
+    padding-bottom: 2rem;
+  }
+
+  .b-hero__copy {
+    max-width: 29rem;
+  }
+
+  /* Wordmark w przepływie pod treścią, więc tekst nigdy nie wchodzi na litery. */
+  .b-hero__word {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Szerokość z wysokości ekranu (proporcja słowa 2,97:1), żeby całe litery mieściły się
+     pod treścią w pierwszym widoku; na niskich ekranach nie mniej niż 60vw. */
+  .b-hero__word :global(.b-hero__mark) {
+    grid-area: 1 / 1;
+    width: clamp(60vw, (100svh - 32rem) * 2.97, min(80vw, 76rem));
+    margin-bottom: -0.4%;
+  }
+
+  .b-hero__word :global(.b-hero__mark--fill) {
+    z-index: 1;
+    color: var(--blade-cream);
+  }
+
+  .b-hero__word :global(.b-hero__mark--line) {
+    z-index: 3;
+    color: rgb(239 230 214 / 0.85);
+    --wordmark-stroke: 1.5px;
+  }
+
+  .b-hero__title {
+    font-size: clamp(2.6rem, 1.9rem + 2.6vw, 4.4rem);
+    max-width: 13ch;
+  }
+
+  .b-hero__lead {
+    margin: 1.1rem 0 0;
+    max-width: 29rem;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .b-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 1.75rem;
+    margin-top: 1.6rem;
+  }
+
+  .b-hero__secondary {
+    color: var(--blade-cream);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--blade-cream-soft);
+    transition: text-decoration-color 0.3s var(--blade-ease);
+  }
+
+  .b-hero__secondary:hover {
+    text-decoration-color: var(--blade-cream);
+  }
+
+  /* Karta terminów: pełna, ciepła płaszczyzna, nie szkło. */
+  .b-hero__slot {
+    width: min(100%, 22rem);
+    padding: 1.25rem;
+    border-radius: var(--blade-radius-lg);
+    background: var(--blade-ink-raised);
+    box-shadow: 0 0 0 1px var(--blade-line), 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  }
+
+  .b-hero__slot-label {
+    margin: 0 0 0.75rem;
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-hero__slot-main {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.1rem 1rem;
+    padding: 1rem 0.9rem 1rem 1.1rem;
+    border-radius: var(--blade-radius);
+    background: var(--blade-bottle);
+    color: var(--blade-cream);
+    text-decoration: none;
+    transition: background-color 0.35s var(--blade-ease);
+  }
+
+  .b-hero__slot-main:hover {
+    background: var(--blade-bottle-hi);
+  }
+
+  .b-hero__slot-main:hover .blade-round :global(svg) {
+    transform: rotate(-45deg);
+  }
+
+  .b-hero__slot-time {
+    font-family: var(--blade-font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: var(--blade-step-2);
+    line-height: 1.05;
+  }
+
+  .b-hero__slot-who {
+    grid-row: 2;
+    font-size: var(--blade-step--1);
+    color: #c7d6cc;
+  }
+
+  .b-hero__slot-go {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    border-color: rgb(239 230 214 / 0.35);
+  }
+
+  .b-hero__faces {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .b-hero__face {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.15rem;
+    padding: 0.5rem 0;
+    border-radius: var(--blade-radius);
+    color: var(--blade-cream);
+    text-decoration: none;
+    transition: background-color 0.3s var(--blade-ease);
+  }
+
+  .b-hero__face:hover {
+    background: rgb(239 230 214 / 0.06);
+  }
+
+  .b-hero__face img {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+    background: var(--blade-line);
+    box-shadow: 0 0 0 2px var(--blade-ink-raised), 0 0 0 3px var(--blade-line);
+  }
+
+  .b-hero__face-name {
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .b-hero__face-time {
+    font-size: 0.74rem;
+    color: var(--blade-cream-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .b-hero__rating {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--blade-line);
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-hero__rating strong {
+    color: var(--blade-cream);
+  }
+
+  .b-hero__stars {
+    display: inline-flex;
+    color: var(--blade-cream);
+  }
+
+  .b-hero__stars :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  @media (max-width: 899px) {
+    .b-hero {
+      grid-template-rows: auto auto;
+      min-height: auto;
+      padding-top: calc(var(--blade-bar-h) + 1rem);
+    }
+
+    /* Na telefonie postać i wordmark tworzą osobną scenę nad treścią. */
+    .b-hero__word {
+      grid-row: 1;
+      height: 27rem;
+      align-content: end;
+    }
+
+    .b-hero__figure {
+      top: calc(var(--blade-bar-h) + 1rem);
+      bottom: auto;
+      left: 50%;
+      height: 27rem;
+    }
+
+    .b-hero__word :global(.b-hero__mark) {
+      width: 94vw;
+    }
+
+    .b-hero__content {
+      grid-row: 2;
+      grid-template-columns: 1fr;
+      padding-top: 2.25rem;
+      padding-bottom: 3rem;
+    }
+
+    .b-hero__slot {
+      width: 100%;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+{
+  "title": "Lokalny zakład, który dotrzymuje słowa.",
+  "description": "Strzyżemy na Świętojańskiej od dziewięciu lat. Stali klienci umawiają się z tym samym barberem, a telefon odbiera ktoś, kto pracuje w zakładzie.",
+  "image": {
+    "src": "/images/demo/interior-1.webp",
+    "alt": "Wnętrze z fotelami i oknem na kamienicę",
+    "placeholder": "Wnętrze barbershopu, 4:5."
+  },
+  "stats": [
+    {
+      "value": "9",
+      "label": "lat na Świętojańskiej"
+    },
+    {
+      "value": "4 000+",
+      "label": "wizyt w roku"
+    },
+    {
+      "value": "4,9",
+      "label": "średnia ocena"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+/* Blade: ciepła czerń, butelkowa zieleń i krem. Wspólne tokeny i klocki szablonu,
+   sekcje mają własne style w komponentach src/components/blade/. */
+
+:root {
+  --blade-ink: #17140f;
+  --blade-ink-raised: #211d17;
+  --blade-ink-deep: #110f0b;
+  --blade-line: #3a3328;
+  --blade-bottle: #1f4d3a;
+  --blade-bottle-hi: #2a6249;
+  --blade-bottle-deep: #183d2e;
+  --blade-cream: #efe6d6;
+  --blade-cream-soft: #b8ad9a;
+  --blade-cream-line: #d9ccb6;
+  --blade-ink-soft: #5e5546;
+  --blade-free: #7fc79f;
+  --blade-lamp: #c98a4b;
+
+  --blade-font-display: "Bricolage Grotesque Variable", "Figtree Variable", sans-serif;
+  --blade-font-body: "Figtree Variable", sans-serif;
+
+  --blade-wrap: 1320px;
+  --blade-gutter: clamp(1.25rem, 4vw, 3rem);
+  --blade-bar-h: 4.75rem;
+  --blade-radius: 14px;
+  --blade-radius-lg: 28px;
+  --blade-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --blade-step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.9rem);
+  --blade-step-0: clamp(1rem, 0.97rem + 0.15vw, 1.08rem);
+  --blade-step-1: clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --blade-step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+  --blade-step-3: clamp(2rem, 1.6rem + 1.9vw, 3.3rem);
+  --blade-step-4: clamp(2.6rem, 1.9rem + 3.4vw, 5rem);
+}
+
+.blade-page {
+  background: var(--blade-ink);
+  color: var(--blade-cream);
+  font-family: var(--blade-font-body);
+  font-size: var(--blade-step-0);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.blade-page ::selection {
+  background: var(--blade-bottle-hi);
+  color: var(--blade-cream);
+}
+
+.blade-page :focus-visible {
+  outline: 2px solid var(--blade-free);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.blade-tone-cream :focus-visible {
+  outline-color: var(--blade-bottle);
+}
+
+.blade-wrap {
+  width: 100%;
+  max-width: calc(var(--blade-wrap) + 2 * var(--blade-gutter));
+  margin-inline: auto;
+  padding-inline: var(--blade-gutter);
+}
+
+.blade-display {
+  font-family: var(--blade-font-display);
+  font-weight: 760;
+  font-stretch: 80%;
+  font-variation-settings: "opsz" 96;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.blade-h2 {
+  font-family: var(--blade-font-display);
+  font-size: var(--blade-step-4);
+  font-weight: 760;
+  font-stretch: 80%;
+  font-variation-settings: "opsz" 96;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.blade-h3 {
+  font-family: var(--blade-font-display);
+  font-size: var(--blade-step-2);
+  font-weight: 700;
+  font-stretch: 88%;
+  line-height: 1.08;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.blade-lead {
+  font-size: var(--blade-step-1);
+  line-height: 1.5;
+  color: var(--blade-cream-soft);
+  max-width: 34rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.blade-tone-cream .blade-lead {
+  color: var(--blade-ink-soft);
+}
+
+.blade-muted {
+  color: var(--blade-cream-soft);
+}
+
+.blade-tone-cream .blade-muted {
+  color: var(--blade-ink-soft);
+}
+
+/* Cienka linia jak ostrze brzytwy: zwęża się do zera na obu końcach. */
+.blade-razor {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: linear-gradient(90deg, transparent, var(--blade-line) 12%, var(--blade-line) 88%, transparent);
+}
+
+.blade-tone-cream .blade-razor {
+  background: linear-gradient(90deg, transparent, var(--blade-cream-line) 12%, var(--blade-cream-line) 88%, transparent);
+}
+
+/* Przyciski: kapsuła z etykietą i okrągła strzałka, jeden język hover na całej stronie. */
+.blade-btn {
+  --btn-bg: var(--blade-bottle);
+  --btn-fg: var(--blade-cream);
+  --btn-dot: var(--blade-cream);
+  --btn-dot-fg: var(--blade-bottle);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.25rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.4rem;
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--blade-font-body);
+  font-weight: 650;
+  font-size: var(--blade-step-0);
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.35s var(--blade-ease), color 0.35s var(--blade-ease), border-color 0.35s var(--blade-ease);
+}
+
+.blade-btn__dot {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--btn-dot);
+  color: var(--btn-dot-fg);
+  flex: none;
+  transition: transform 0.45s var(--blade-ease);
+}
+
+.blade-btn__dot svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.45s var(--blade-ease);
+}
+
+.blade-btn:hover {
+  --btn-bg: var(--blade-bottle-hi);
+}
+
+.blade-btn:hover .blade-btn__dot svg {
+  transform: rotate(-45deg);
+}
+
+.blade-btn--ghost {
+  --btn-bg: transparent;
+  --btn-dot: transparent;
+  --btn-dot-fg: currentColor;
+  border-color: var(--blade-line);
+}
+
+.blade-btn--ghost .blade-btn__dot {
+  border: 1px solid var(--blade-line);
+}
+
+.blade-btn--ghost:hover {
+  --btn-bg: var(--blade-ink-raised);
+  border-color: var(--blade-cream-soft);
+}
+
+.blade-tone-cream .blade-btn--ghost {
+  border-color: var(--blade-cream-line);
+  color: var(--blade-ink);
+}
+
+.blade-tone-cream .blade-btn--ghost:hover {
+  --btn-bg: #e6dbc8;
+}
+
+.blade-btn--cream {
+  --btn-bg: var(--blade-cream);
+  --btn-fg: var(--blade-ink);
+  --btn-dot: var(--blade-bottle);
+  --btn-dot-fg: var(--blade-cream);
+}
+
+.blade-btn--cream:hover {
+  --btn-bg: #ffffff;
+}
+
+.blade-btn--sm {
+  min-height: 2.75rem;
+  padding-left: 1.15rem;
+  font-size: var(--blade-step--1);
+}
+
+.blade-btn--sm .blade-btn__dot {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+/* Sam okrągły przycisk ze strzałką. */
+.blade-round {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  border: 1px solid var(--blade-line);
+  color: var(--blade-cream);
+  background: transparent;
+  flex: none;
+  transition: background-color 0.35s var(--blade-ease), border-color 0.35s var(--blade-ease), color 0.35s var(--blade-ease);
+}
+
+.blade-round svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 0.45s var(--blade-ease);
+}
+
+.blade-tone-cream .blade-round {
+  border-color: var(--blade-cream-line);
+  color: var(--blade-ink);
+}
+
+/* Sekcje: rytm pionowy wspólny, tła ustawiają klasy tonu. */
+.blade-section {
+  position: relative;
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+}
+
+.blade-tone-cream {
+  background: var(--blade-cream);
+  color: var(--blade-ink);
+}
+
+.blade-section__head {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .blade-section__head--split {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: end;
+    gap: 3rem;
+  }
+}
+
+/* „Dziś wolny” jako sam tekst z godziną: zielona kropka statusu była wzorcem z listy unikanych. */
+.blade-free {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--blade-step--1);
+  color: var(--blade-cream-soft);
+}
+
+.blade-free strong {
+  color: var(--blade-cream);
+  font-weight: 650;
+}
+
+.blade-tone-cream .blade-free {
+  color: var(--blade-ink-soft);
+}
+
+.blade-tone-cream .blade-free strong {
+  color: var(--blade-ink);
+}
+
+.blade-tone-cream .blade-free::before {
+  background: #2f8a5e;
+  box-shadow: 0 0 0 3px rgb(47 138 94 / 0.16);
+}
+
+.blade-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blade-page *,
+  .blade-page *::before,
+  .blade-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Tło dokumentu widać przy dociąganiu strony, więc nie może być jasne pod ciemną stopką. */
+html {
+  background: var(--blade-ink);
+}
+
+main p {
+  text-wrap: pretty;
+}

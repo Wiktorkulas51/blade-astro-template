@@ -1,0 +1,253 @@
+---
+// Przebieg wizyty na stronie usługi: kroki połączone pionową linią jak cięcie brzytwy,
+// obok zdjęcie usługi, lista „w cenie” i polecany barber z terminem.
+import { bookingData, getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+interface Props {
+  title: string;
+  steps: { heading: string; body: string }[];
+  image?: { src: string; alt: string };
+  includes?: string[];
+  barberId?: string;
+  barberNote?: string;
+  serviceId?: string;
+}
+const { title, steps, image, includes = [], barberId, barberNote, serviceId } = Astro.props;
+const locale = getLocale(Astro);
+const { barbers, booking } = getContent(locale);
+const person = barbers.items.find((b) => b.id === barberId);
+const personData = bookingData.barbers.find((b) => b.id === barberId);
+const home = routePath('home', locale);
+const query = [personData && `barber=${personData.id}`, serviceId && `service=${serviceId}`].filter(Boolean).join('&');
+const dayLabel = (day: number) => booking.dayLabels[day] ?? '';
+---
+
+<section class="blade-section b-visit">
+  <div class="blade-wrap b-visit__grid">
+    <div class="b-visit__main">
+      <h2 class="blade-h2 b-visit__title">{noOrphans(title)}</h2>
+      <ol class="b-visit__steps">
+        {steps.map((step, index) => (
+          <li class="b-visit__step">
+            <span class="b-visit__num" aria-hidden="true">{index + 1}</span>
+            <div>
+              <h3 class="blade-h3">{step.heading}</h3>
+              <p>{noOrphans(step.body)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      {includes.length > 0 && (
+        <ul class="b-visit__includes">
+          {includes.map((item) => (
+            <li><BladeIcon name="check" />{item}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <aside class="b-visit__aside">
+      {image && (
+        <figure class="b-visit__photo">
+          <img src={image.src} alt={image.alt} width="800" height="1000" loading="lazy" decoding="async" />
+        </figure>
+      )}
+      {person && personData && (
+        <a class="b-visit__barber" href={`${home}?${query}#booking`}>
+          <img src={personData.photo} alt="" width="96" height="96" loading="lazy" />
+          <span class="b-visit__barber-body">
+            <span class="b-visit__barber-label">{barbers.recommendedLabel ?? barbers.bookLabel}</span>
+            <strong>{person.name}</strong>
+            {barberNote && <span class="b-visit__barber-note">{barberNote}</span>}
+            <span class={personData.nextFree.day === 0 ? 'blade-free' : 'blade-muted'}>
+              {personData.nextFree.day === 0 ? barbers.freeTodayLabel : dayLabel(personData.nextFree.day)} <strong>{personData.nextFree.time}</strong>
+            </span>
+          </span>
+          <span class="blade-round" aria-hidden="true"><BladeIcon name="arrow" /></span>
+        </a>
+      )}
+    </aside>
+  </div>
+</section>
+
+<style>
+  .b-visit__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .b-visit__title {
+    font-size: var(--blade-step-3);
+    margin-bottom: 2.5rem;
+  }
+
+  .b-visit__steps {
+    position: relative;
+    display: grid;
+    gap: 2.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Łącznik kroków: pionowa linia przez środek numerów, kończy się na ostatnim kroku. */
+  .b-visit__steps::before {
+    content: "";
+    position: absolute;
+    left: 1.5rem;
+    top: 1.5rem;
+    bottom: 2.5rem;
+    width: 1px;
+    background: linear-gradient(var(--blade-bottle-hi), var(--blade-line));
+  }
+
+  .b-visit__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1.5rem;
+  }
+
+  .b-visit__num {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: var(--blade-bottle);
+    font-weight: 700;
+    box-shadow: 0 0 0 6px var(--blade-ink);
+  }
+
+  .b-visit__step p {
+    margin: 0.5rem 0 0;
+    max-width: 34rem;
+    color: var(--blade-cream-soft);
+  }
+
+  .b-visit__includes {
+    display: grid;
+    gap: 0.6rem;
+    margin: 3rem 0 0;
+    padding: 1.75rem 0 0;
+    list-style: none;
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-visit__includes li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 550;
+  }
+
+  .b-visit__includes :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--blade-free);
+    flex: none;
+  }
+
+  .b-visit__aside {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .b-visit__photo {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--blade-radius-lg);
+  }
+
+  .b-visit__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .b-visit__barber {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: var(--blade-radius-lg);
+    background: var(--blade-ink-raised);
+    box-shadow: 0 0 0 1px var(--blade-line);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 0.35s var(--blade-ease);
+  }
+
+  .b-visit__barber:hover {
+    background: #29241c;
+  }
+
+  .b-visit__barber:hover .blade-round {
+    background: var(--blade-bottle);
+    border-color: var(--blade-bottle);
+  }
+
+  .b-visit__barber:hover .blade-round :global(svg) {
+    transform: rotate(-45deg);
+  }
+
+  .b-visit__barber > img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .b-visit__barber-body {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .b-visit__barber-label {
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-visit__barber-body > strong {
+    font-family: var(--blade-font-display);
+    font-weight: 740;
+    font-stretch: 82%;
+    font-size: var(--blade-step-2);
+    line-height: 1;
+  }
+
+  .b-visit__barber-note {
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Na telefonie zdjęcie usługi jest już w nagłówku, drugie tylko wydłużałoby stronę. */
+  @media (max-width: 1023px) {
+    .b-visit__photo {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .b-visit__grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.9fr);
+      gap: 5rem;
+    }
+
+    .b-visit__aside {
+      position: sticky;
+      top: calc(var(--blade-bar-h) + 2rem);
+      align-self: start;
+    }
+  }
+</style>

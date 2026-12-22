@@ -1,0 +1,40 @@
+{
+  "title": "From the chair, not from a catalogue.",
+  "description": "Cuts and beards done in the shop this season.",
+  "cta": {
+    "label": "Book this cut",
+    "href": "/#booking"
+  },
+  "items": [
+    {
+      "src": "/images/demo/cut-1.webp",
+      "alt": "Low fade with a textured top, side view",
+      "caption": "Low fade with texture"
+    },
+    {
+      "src": "/images/demo/cut-2.webp",
+      "alt": "Full beard, profile view",
+      "caption": "Full beard, profile"
+    },
+    {
+      "src": "/images/demo/cut-3.webp",
+      "alt": "French crop",
+      "caption": "French crop"
+    },
+    {
+      "src": "/images/demo/cut-4.webp",
+      "alt": "Hot towel straight razor shave with lather",
+      "caption": "Hot towel shave"
+    },
+    {
+      "src": "/images/demo/cut-5.webp",
+      "alt": "Classic side part",
+      "caption": "Classic side part"
+    },
+    {
+      "src": "/images/demo/cut-6.webp",
+      "alt": "Buzz cut with a sharp outline",
+      "caption": "Buzz cut"
+    }
+  ]
+}

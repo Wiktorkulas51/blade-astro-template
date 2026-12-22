@@ -1,0 +1,97 @@
+{
+  "about": "Barbershop przy ulicy Świętojańskiej w Gdyni. Strzyżenie, broda i golenie u czterech barberów, a ceny i czas widać przed rezerwacją.",
+  "contactTitle": "Kontakt",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Usługi",
+      "links": [
+        {
+          "label": "Strzyżenie męskie",
+          "href": "/services/mens-haircut/"
+        },
+        {
+          "label": "Strzyżenie i broda",
+          "href": "/services/haircut-and-beard/"
+        },
+        {
+          "label": "Golenie brzytwą",
+          "href": "/services/hot-towel-shave/"
+        }
+      ]
+    },
+    {
+      "title": "Zakład",
+      "links": [
+        {
+          "label": "Barberzy",
+          "href": "/barbers/"
+        },
+        {
+          "label": "Galeria",
+          "href": "/gallery/"
+        },
+        {
+          "label": "Kontakt",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        {
+          "label": "Polityka prywatności",
+          "href": "/privacy-policy/"
+        },
+        {
+          "label": "Regulamin",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "legal": [
+    {
+      "label": "Polityka prywatności",
+      "href": "/privacy-policy/"
+    },
+    {
+      "label": "Regulamin",
+      "href": "/terms/"
+    },
+    {
+      "label": "Cookies",
+      "href": "/cookies/"
+    }
+  ],
+  "newsletter": {
+    "title": "Wiadomości z zakładu",
+    "description": "Nowe produkty i nowi barberzy, kilka razy w roku.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Zgadzam się na politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Rezerwacja w minutę",
+    "title": "Gotowy na strzyżenie?",
+    "description": "Wybierz barbera, usługę i godzinę. Fotel czeka.",
+    "ctaLabel": "Zarezerwuj",
+    "ctaHref": "/#booking",
+    "imageSrc": "/assets/placeholders/image-landscape.svg",
+    "imageAlt": "Fotel barberski w zakładzie"
+  }
+}

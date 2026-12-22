@@ -1,0 +1,22 @@
+{
+  "title": "A haircut without the wait.",
+  "description": "Pick a barber, a service and a time in one minute. Men's cuts, beards and hot towel shaves on Świętojańska street in Gdynia.",
+  "primaryCta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  },
+  "secondaryCta": {
+    "label": "See services",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average from 212 reviews"
+  },
+  "image": {
+    "src": "/images/demo/hero-barber.webp",
+    "alt": "Barber in a dark apron in a Gdynia barbershop",
+    "placeholder": "Barber cut out from the background, in front of a dark wall."
+  },
+  "imageNote": "Next free slot"
+}

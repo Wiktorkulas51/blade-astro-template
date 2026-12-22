@@ -1,0 +1,569 @@
+---
+// Rezerwacja w trzech krokach (barber, usługa, godzina) z podsumowaniem i ceną.
+// Jedyna kremowa sekcja strony. Wybór barbera filtruje wolne godziny; dane leżą w
+// src/data/booking.json, logika w scripts/blade-booking.ts. Nic nie jest wysyłane.
+import { bookingData, getContent } from '@data';
+import { getLocale, localeMeta } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+interface Props {
+  /** Usługa zaznaczona od startu, np. na stronie tej usługi. */
+  service?: string;
+  /** Barber zaznaczony od startu. */
+  barber?: string;
+}
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { booking, barbers } = getContent(locale);
+const people = bookingData.barbers.map((b) => {
+  const item = barbers.items.find((i) => i.id === b.id);
+  return { id: b.id, photo: b.photo, name: item?.name ?? b.id, specialty: item?.specialty ?? '' };
+});
+const services = bookingData.services.map((s) => ({
+  id: s.id,
+  price: s.price,
+  duration: s.durationMin,
+  name: (s.name as Record<string, string>)[locale] ?? s.name.en,
+}));
+const days = [0, 1, 2, 3, 4];
+const startService = services.find((s) => s.id === Astro.props.service) ?? services[0];
+const startBarber = Astro.props.barber ?? 'any';
+const clientData = {
+  lang: localeMeta[locale].hreflang,
+  dayLabels: booking.dayLabels,
+  minutes: booking.minutesLabel,
+  anyBarber: booking.anyBarber,
+  noSlots: booking.noSlots,
+  barbers: people,
+  services,
+  slots: bookingData.slots,
+  text: {
+    errorName: t('blade.bookingErrorName'),
+    errorPhone: t('blade.bookingErrorPhone'),
+    errorPick: t('blade.bookingErrorPick'),
+    notChosen: t('blade.bookingNotChosen'),
+    done: t('blade.bookingDoneText'),
+  },
+};
+const privacyHref = routePath('privacy-policy', locale);
+---
+
+<section class="blade-section blade-tone-cream b-booking" id="booking" data-blade-booking>
+  <div class="blade-wrap">
+    <div class="blade-section__head blade-section__head--split">
+      <h2 class="blade-h2">{noOrphans(booking.title)}</h2>
+      <p class="blade-lead">{booking.description}</p>
+    </div>
+
+    <form class="b-booking__grid" data-booking-form novalidate>
+      <div class="b-booking__steps">
+        <fieldset class="b-booking__step">
+          <legend class="b-booking__legend"><span class="b-booking__num">1</span>{booking.steps.barber}</legend>
+          <div class="b-booking__barbers">
+            <label class="b-booking__barber">
+              <input type="radio" name="barber" value="any" checked={startBarber === 'any'} />
+              <span class="b-booking__any" aria-hidden="true"><BladeIcon name="chair" /></span>
+              <span class="b-booking__barber-name">{booking.anyBarber}</span>
+            </label>
+            {people.map((p) => (
+              <label class="b-booking__barber">
+                <input type="radio" name="barber" value={p.id} checked={startBarber === p.id} />
+                <img src={p.photo} alt="" width="96" height="96" loading="lazy" />
+                <span class="b-booking__barber-name">{p.name}</span>
+                <span class="b-booking__barber-spec">{p.specialty}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="b-booking__step">
+          <legend class="b-booking__legend"><span class="b-booking__num">2</span>{booking.steps.service}</legend>
+          <div class="b-booking__services">
+            {services.map((s) => (
+              <label class="b-booking__service">
+                <input type="radio" name="service" value={s.id} checked={s.id === startService?.id} />
+                <span class="b-booking__service-name">{s.name}</span>
+                <span class="b-booking__service-time">{s.duration} {booking.minutesLabel}</span>
+                <span class="b-booking__service-price">{s.price} zł</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="b-booking__step">
+          <legend class="b-booking__legend"><span class="b-booking__num">3</span>{booking.steps.time}</legend>
+          <div class="b-booking__days" data-booking-days>
+            {days.map((d) => (
+              <label class="b-booking__day">
+                <input type="radio" name="day" value={d} checked={d === 0} />
+                <span data-day-label={d}>{booking.dayLabels[d] ?? ''}</span>
+              </label>
+            ))}
+          </div>
+          <div class="b-booking__times" data-booking-times aria-live="polite"></div>
+        </fieldset>
+      </div>
+
+      <aside class="b-booking__summary" data-booking-summary>
+        <div class="b-booking__summary-inner" data-booking-panel>
+          <h3 class="b-booking__summary-title">{booking.summaryTitle}</h3>
+          <dl class="b-booking__dl">
+            <div><dt>{booking.summaryBarber}</dt><dd data-sum="barber">{booking.anyBarber}</dd></div>
+            <div><dt>{booking.summaryService}</dt><dd data-sum="service">{startService?.name}</dd></div>
+            <div><dt>{booking.summaryTime}</dt><dd data-sum="time">{t('blade.bookingNotChosen')}</dd></div>
+            <div><dt>{booking.summaryDuration}</dt><dd data-sum="duration">{startService?.duration} {booking.minutesLabel}</dd></div>
+          </dl>
+          <p class="b-booking__total"><span>{booking.summaryTotal}</span><strong data-sum="price">{startService?.price} zł</strong></p>
+
+          <div class="b-booking__fields">
+            <label class="b-booking__field">
+              <span>{t('blade.bookingName')}</span>
+              <input type="text" name="name" autocomplete="given-name" required />
+            </label>
+            <label class="b-booking__field">
+              <span>{t('blade.bookingPhone')}</span>
+              <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required />
+            </label>
+          </div>
+          <p class="b-booking__error" data-booking-error role="alert"></p>
+          <p class="b-booking__consent">
+            {t('blade.bookingConsentBefore')} <a href={privacyHref}>{t('blade.bookingConsentLink')}</a>.
+          </p>
+          <button type="submit" class="blade-btn blade-btn--cream b-booking__submit">
+            <span>{booking.submitButton}</span>
+            <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+          </button>
+        </div>
+
+        <div class="b-booking__done" data-booking-done hidden>
+          <span class="b-booking__done-icon" aria-hidden="true"><BladeIcon name="check" /></span>
+          <h3 class="b-booking__summary-title">{t('blade.bookingDoneTitle')}</h3>
+          <p data-booking-done-text></p>
+          <p class="b-booking__note">{booking.dataNote}</p>
+          <button type="button" class="blade-btn blade-btn--ghost" data-booking-again>
+            <span>{t('blade.bookingAgain')}</span>
+            <span class="blade-btn__dot"><BladeIcon name="back" /></span>
+          </button>
+        </div>
+      </aside>
+    </form>
+  </div>
+  <script is:inline type="application/json" data-booking-data set:html={JSON.stringify(clientData)} />
+</section>
+
+<script>
+  import '../../scripts/blade-booking';
+</script>
+
+<style>
+  .b-booking__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .b-booking__steps {
+    display: grid;
+    gap: 2.75rem;
+    min-width: 0;
+  }
+
+  .b-booking__step {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .b-booking__legend {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+    padding: 0;
+    font-family: var(--blade-font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: var(--blade-step-2);
+    line-height: 1;
+  }
+
+  /* Numer kroku ma sens, bo to sekwencja: barber, usługa, godzina. */
+  .b-booking__num {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+    font-family: var(--blade-font-body);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .b-booking input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Wspólny stan wyboru: ciemne obramowanie i zielony znacznik, bez zmiany rozmiaru. */
+  .b-booking__barber,
+  .b-booking__service,
+  .b-booking__day {
+    position: relative;
+    cursor: pointer;
+    border-radius: var(--blade-radius);
+    background: #f7f1e6;
+    box-shadow: inset 0 0 0 1px var(--blade-cream-line);
+    transition: box-shadow 0.3s var(--blade-ease), background-color 0.3s var(--blade-ease);
+  }
+
+  .b-booking__barber:hover,
+  .b-booking__service:hover,
+  .b-booking__day:hover {
+    background: #fffaf1;
+    box-shadow: inset 0 0 0 1px var(--blade-ink-soft);
+  }
+
+  .b-booking__barber:has(input:checked),
+  .b-booking__service:has(input:checked),
+  .b-booking__day:has(input:checked) {
+    background: #fffaf1;
+    box-shadow: inset 0 0 0 2px var(--blade-ink);
+  }
+
+  .b-booking__barber:has(input:focus-visible),
+  .b-booking__service:has(input:focus-visible),
+  .b-booking__day:has(input:focus-visible) {
+    outline: 2px solid var(--blade-bottle);
+    outline-offset: 3px;
+  }
+
+  .b-booking__barbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .b-booking__barber {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: 0.2rem;
+    padding: 0.9rem;
+  }
+
+  .b-booking__barber img,
+  .b-booking__any {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 20%;
+  }
+
+  .b-booking__any {
+    display: grid;
+    place-items: center;
+    background: var(--blade-bottle);
+    color: var(--blade-cream);
+  }
+
+  .b-booking__any :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .b-booking__barber-name {
+    font-weight: 700;
+  }
+
+  .b-booking__barber-spec {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    color: var(--blade-ink-soft);
+  }
+
+  /* Phone: five tiles in two columns left Jakub alone in the last row, so "Any barber" spans the full row. */
+  @media (max-width: 39.99rem) {
+    .b-booking__barbers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .b-booking__barber:first-child {
+      grid-column: 1 / -1;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      column-gap: 0.9rem;
+    }
+
+    .b-booking__barber:first-child .b-booking__any {
+      margin-bottom: 0;
+    }
+  }
+
+  .b-booking__services {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .b-booking__service {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+  }
+
+  .b-booking__service-name {
+    font-weight: 650;
+  }
+
+  .b-booking__service-time {
+    color: var(--blade-ink-soft);
+    font-size: var(--blade-step--1);
+    white-space: nowrap;
+  }
+
+  .b-booking__service-price {
+    min-width: 4.5rem;
+    text-align: right;
+    font-family: var(--blade-font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: var(--blade-step-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b-booking__days {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.2rem 0.2rem 0.4rem;
+    margin: -0.2rem -0.2rem 0.75rem;
+    scrollbar-width: none;
+  }
+
+  .b-booking__day {
+    flex: none;
+    padding: 0.7rem 1.1rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .b-booking__times {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+    gap: 0.5rem;
+    min-height: 3.25rem;
+  }
+
+  .b-booking__times :global(button) {
+    min-height: 3rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+    font: 650 1rem/1 var(--blade-font-body);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 0.3s var(--blade-ease), color 0.3s var(--blade-ease);
+  }
+
+  .b-booking__times :global(button:hover) {
+    background: var(--blade-bottle-hi);
+  }
+
+  .b-booking__times :global(button[aria-pressed="true"]) {
+    background: var(--blade-bottle);
+    box-shadow: 0 0 0 3px #f7f1e6, 0 0 0 5px var(--blade-bottle);
+  }
+
+  .b-booking__times :global(.b-booking__empty) {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--blade-radius);
+    background: #f7f1e6;
+    color: var(--blade-ink-soft);
+  }
+
+  /* Podsumowanie: ciemna karta na kremie, przyklejona obok kroków na szerokim ekranie. */
+  .b-booking__summary {
+    align-self: start;
+    border-radius: var(--blade-radius-lg);
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .b-booking__summary :focus-visible {
+    outline-color: var(--blade-free);
+  }
+
+  .b-booking__summary-title {
+    margin: 0 0 1.25rem;
+    font-family: var(--blade-font-display);
+    font-weight: 700;
+    font-stretch: 85%;
+    font-size: var(--blade-step-2);
+    line-height: 1.05;
+  }
+
+  .b-booking__dl {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+  }
+
+  .b-booking__dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .b-booking__dl dt {
+    color: var(--blade-cream-soft);
+  }
+
+  .b-booking__dl dd {
+    margin: 0;
+    text-align: right;
+    font-weight: 600;
+  }
+
+  .b-booking__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 1.25rem 0 1.5rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-booking__total strong {
+    font-family: var(--blade-font-display);
+    font-weight: 760;
+    font-stretch: 80%;
+    font-size: var(--blade-step-3);
+    line-height: 1;
+  }
+
+  .b-booking__fields {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .b-booking__field {
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-booking__field input {
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--blade-line);
+    background: var(--blade-ink-raised);
+    color: var(--blade-cream);
+    font: 500 1rem var(--blade-font-body);
+  }
+
+  .b-booking__field input:focus-visible {
+    outline: 2px solid var(--blade-free);
+    outline-offset: 1px;
+  }
+
+  .b-booking__field input[aria-invalid="true"] {
+    border-color: #e08a6d;
+  }
+
+  .b-booking__error {
+    min-height: 1.25rem;
+    margin: 0.6rem 0 0;
+    color: #f0a58a;
+    font-size: var(--blade-step--1);
+  }
+
+  .b-booking__consent {
+    margin: 0.5rem 0 1rem;
+    color: var(--blade-cream-soft);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .b-booking__consent a {
+    color: var(--blade-cream);
+  }
+
+  .b-booking__submit {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .b-booking__note {
+    margin: 0.9rem 0 0;
+    color: var(--blade-cream-soft);
+    font-size: 0.78rem;
+  }
+
+  .b-booking__done {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+  }
+
+  .b-booking__done[hidden] {
+    display: none;
+  }
+
+  /* The summary panel is dark inside the cream section, so the cream-tone ghost button colors must be undone here. */
+  .b-booking__done .blade-btn--ghost {
+    border-color: var(--blade-line);
+    color: var(--blade-cream);
+  }
+
+  .b-booking__done .blade-btn--ghost:hover {
+    --btn-bg: var(--blade-ink-raised);
+    border-color: var(--blade-cream-soft);
+  }
+
+  .b-booking__done p {
+    margin: 0 0 1.25rem;
+    color: var(--blade-cream-soft);
+  }
+
+  .b-booking__done-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.5rem;
+    border-radius: 50%;
+    background: var(--blade-bottle);
+  }
+
+  .b-booking__done-icon :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .b-booking__grid {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: 3rem;
+    }
+
+    .b-booking__summary {
+      position: sticky;
+      top: calc(var(--blade-bar-h) + 1.5rem);
+    }
+  }
+</style>

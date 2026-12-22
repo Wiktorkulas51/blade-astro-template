@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Privacy Policy",
+    "description": "How Blade Barbershop handles personal data on this website and in booking."
+  },
+  "label": "Privacy",
+  "tagline": "Legal",
+  "title": "Privacy Policy.",
+  "lead": "This policy explains what personal data we collect through the website and bookings, why we collect it, how long we keep it and what rights you have.",
+  "sections": [
+    {
+      "heading": "Data controller",
+      "body": "The controller of your personal data is Blade Barbershop Ltd, ul. Świętojańska 24, 81-391 Gdynia. You can reach us at kontakt@blade-barber-gdynia.pl or +48 58 341 27 09 with any question about your data."
+    },
+    {
+      "heading": "Data we collect",
+      "body": "When you book a visit or send a message, we collect your name, phone number, email address if given, the chosen barber, service and time, and the content of your message. The hosting provider records standard connection data such as IP address, browser type and time of visit."
+    },
+    {
+      "heading": "Why we use it",
+      "body": "We use your data to confirm and manage your visit, to contact you if the barber or time changes, and to answer your questions. The legal basis is the steps taken at your request before a service and the service itself (Art. 6(1)(b) GDPR) and our legitimate interest in running the barbershop and keeping the website secure (Art. 6(1)(f) GDPR)."
+    },
+    {
+      "heading": "Marketing",
+      "body": "We do not send newsletters or offers unless you sign up for them yourself. You can unsubscribe at any time using the link in each message or by writing to us."
+    },
+    {
+      "heading": "How long we keep it",
+      "body": "Booking details are kept for as long as needed to provide the visit and then for up to 12 months, so we can handle complaints and remember your usual service. Messages are kept until the matter is closed. Server logs are deleted after 30 days."
+    },
+    {
+      "heading": "Who receives your data",
+      "body": "Your data is processed only by the barbershop team and by providers that support us: website hosting, email and booking tools. They act on our instructions under data processing agreements. We do not sell personal data."
+    },
+    {
+      "heading": "Your rights",
+      "body": "You have the right to access your data, correct it, delete it, restrict its processing, object to processing and receive it in a portable format. You can also lodge a complaint with the President of the Personal Data Protection Office (PUODO) in Warsaw."
+    },
+    {
+      "heading": "Changes to this policy",
+      "body": "We update this policy when the way we handle data changes. The current version is always published on this page."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Blade Barbershop | Strzyżenie i broda w Gdyni",
+  "defaultDescription": "Strzyżenie męskie, trymowanie brody i golenie brzytwą na gorąco w Gdyni, przy Świętojańskiej. Wybierz barbera i zarezerwuj w minutę.",
+  "defaultOgImage": "/og-blade.webp",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

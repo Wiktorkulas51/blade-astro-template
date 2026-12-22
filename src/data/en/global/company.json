@@ -1,0 +1,22 @@
+{
+  "fullName": "Blade Barbershop Ltd",
+  "name": "Blade Barbershop",
+  "branding": {
+    "icon": "leaf",
+    "font": "Bricolage Grotesque",
+    "tagline": "Haircuts, beards and shaves in Gdynia.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Haircuts, beards and shaves in Gdynia.",
+  "email": "kontakt@blade-barber-gdynia.pl",
+  "phone": "+48 58 341 27 09",
+  "address": "ul. Świętojańska 24",
+  "zipCode": "81-391",
+  "city": "Gdynia",
+  "socials": {
+    "instagram": "https://www.instagram.com/blade.barber.gdynia/"
+  },
+  "hours": "Monday to Friday, 9:00 to 20:00. Saturday, 9:00 to 16:00. Sunday closed."
+}

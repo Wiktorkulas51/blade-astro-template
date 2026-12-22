@@ -1,0 +1,19 @@
+---
+// Lista usług: nagłówek, wiersze z ceną i czasem, rezerwacja i kosmetyki.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import ServiceRows from '@components/blade/ServiceRows.astro';
+import Booking from '@components/blade/Booking.astro';
+import Products from '@components/blade/Products.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { servicesPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={servicesPage.seo.title} description={servicesPage.seo.description}>
+  <PageHead title={servicesPage.title} lead={servicesPage.lead} crumbs={[{ label: servicesPage.label }]} />
+  <ServiceRows showHead={false} showAllLink={false} />
+  <Booking />
+  <Products />
+</Layout>

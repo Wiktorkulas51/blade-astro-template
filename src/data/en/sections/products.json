@@ -1,0 +1,33 @@
+{
+  "title": "Products from the shelf.",
+  "description": "The same products the barbers use in the chair. Buy them after your visit.",
+  "items": [
+    {
+      "name": "Hair pomade",
+      "description": "Medium hold, water based, easy to wash out.",
+      "price": "48 zł",
+      "image": {
+        "src": "/images/demo/product-1.webp",
+        "alt": "Jar of hair pomade"
+      }
+    },
+    {
+      "name": "Beard oil",
+      "description": "Cedar and bergamot, for softer hair under the beard.",
+      "price": "55 zł",
+      "image": {
+        "src": "/images/demo/product-2.webp",
+        "alt": "Bottle of beard oil"
+      }
+    },
+    {
+      "name": "Aftershave balm",
+      "description": "Calms the skin after a shave and does not sting.",
+      "price": "42 zł",
+      "image": {
+        "src": "/images/demo/product-3.webp",
+        "alt": "Tube of aftershave balm"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Kontakt i godziny otwarcia | Blade Barbershop, Gdynia",
+    "description": "Adres, godziny otwarcia i dojazd do Blade Barbershop w Gdyni. Rezerwacja online albo telefon do zakładu."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Wnętrze z fotelami i oknem na kamienicę"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z nami",
+    "phone": "Telefon",
+    "email": "E-mail",
+    "hours": "Godziny otwarcia",
+    "address": "Adres"
+  },
+  "tagline": "Kontakt",
+  "title": "Wpadnij albo umów się z wyprzedzeniem.",
+  "lead": "Możesz wejść, gdy fotel jest wolny, albo zarezerwować barbera online. Telefon odbieramy w godzinach otwarcia.",
+  "sections": [
+    {
+      "heading": "Jak dojechać",
+      "body": "Z dworca Gdynia Główna to krótki spacer Świętojańską. Parkowanie jest płatne przy ulicy i na parkingu obok dworca."
+    },
+    {
+      "heading": "Pytania przed wizytą",
+      "body": "Napisz o strzyżeniu, brodzie albo strzyżeniu dziecka. Odpowiadamy w ciągu jednego dnia roboczego."
+    }
+  ]
+}

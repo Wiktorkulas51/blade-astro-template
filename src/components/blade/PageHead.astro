@@ -1,0 +1,219 @@
+---
+// Nagłówek podstron: ciemny, z fragmentem wordmarku w samym konturze przyciętym prawą
+// krawędzią ekranu. Tytuł, okruszki i opis po lewej; opcjonalne fakty (cena, czas),
+// przycisk i zdjęcie po prawej.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+import Wordmark from './Wordmark.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+interface Props {
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  facts?: { label: string; value: string }[];
+  action?: { label: string; href: string };
+  image?: { src: string; alt: string };
+}
+
+const { title, lead, crumbs = [], facts = [], action, image } = Astro.props;
+const locale = getLocale(Astro);
+const { breadcrumbs } = getContent(locale);
+const trail: Crumb[] = [{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, ...crumbs];
+---
+
+<header class="b-head" class:list={[image && 'b-head--image']}>
+  <div class="b-head__mark" aria-hidden="true">
+    <Wordmark mode="line" />
+  </div>
+
+  <div class="blade-wrap b-head__inner">
+    <div class="b-head__copy">
+      <nav class="b-head__crumbs" aria-label={breadcrumbs.ariaLabel}>
+        <ol>
+          {trail.map((crumb, index) => (
+            <li>
+              {crumb.href && index < trail.length - 1 ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <h1 class="blade-display b-head__title">{noOrphans(title)}</h1>
+      {lead && <p class="b-head__lead">{noOrphans(lead)}</p>}
+      {(facts.length > 0 || action) && (
+        <div class="b-head__row">
+          {facts.length > 0 && (
+            <dl class="b-head__facts">
+              {facts.map((fact) => (
+                <div>
+                  <dt>{fact.label}</dt>
+                  <dd>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          {action && (
+            <a class="blade-btn" href={action.href}>
+              <span>{action.label}</span>
+              <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    {image && (
+      <figure class="b-head__photo">
+        <img src={image.src} alt={image.alt} width="800" height="1000" fetchpriority="high" decoding="async" />
+      </figure>
+    )}
+  </div>
+</header>
+
+<style>
+  .b-head {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-top: calc(var(--blade-bar-h) + clamp(2.5rem, 7vw, 5.5rem));
+    padding-bottom: clamp(3rem, 7vw, 5.5rem);
+    background:
+      radial-gradient(40% 70% at 85% 30%, rgb(31 77 58 / 0.45), transparent 75%),
+      var(--blade-ink);
+    color: var(--blade-cream);
+    border-bottom: 1px solid var(--blade-line);
+  }
+
+  /* „BLA” widoczne, reszta słowa za prawą krawędzią: znak marki bez powtarzania całego hero. */
+  .b-head__mark {
+    position: absolute;
+    z-index: -1;
+    right: -38vw;
+    bottom: -4%;
+    width: 92vw;
+    color: rgb(239 230 214 / 0.16);
+    pointer-events: none;
+  }
+
+  .b-head__inner {
+    display: grid;
+    gap: 2.5rem;
+    align-items: end;
+  }
+
+  .b-head__crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.6rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-head__crumbs li + li::before {
+    content: "/";
+    margin-right: 0.6rem;
+    opacity: 0.5;
+  }
+
+  .b-head__crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .b-head__crumbs a:hover {
+    color: var(--blade-cream);
+  }
+
+  .b-head__crumbs [aria-current] {
+    color: var(--blade-cream);
+  }
+
+  .b-head__title {
+    font-size: clamp(2.8rem, 1.9rem + 4vw, 6rem);
+    max-width: 14ch;
+  }
+
+  .b-head__lead {
+    margin: 1.4rem 0 0;
+    max-width: 36rem;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .b-head__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .b-head__facts {
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+  }
+
+  .b-head__facts dt {
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-head__facts dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--blade-font-display);
+    font-weight: 760;
+    font-stretch: 80%;
+    font-size: var(--blade-step-3);
+    line-height: 1;
+  }
+
+  .b-head__photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--blade-radius-lg);
+    aspect-ratio: 4 / 5;
+    max-height: 30rem;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+  }
+
+  .b-head__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .b-head--image .b-head__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
+      gap: 4rem;
+    }
+
+    .b-head--image .b-head__mark {
+      right: auto;
+      left: 30vw;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .b-head__mark {
+      right: -45vw;
+      width: 130vw;
+    }
+
+    .b-head__photo {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import TextRows from '@components/blade/TextRows.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+interface Props {
+  page: 'privacyPage' | 'termsPage' | 'cookiesPage';
+}
+
+const page = getContent(getLocale(Astro))[Astro.props.page];
+---
+
+<Layout title={page.seo.title} description={page.seo.description}>
+  <PageHead title={page.title} lead={page.lead} crumbs={[{ label: page.label }]} />
+  <TextRows sections={page.sections} variant="prose" />
+</Layout>

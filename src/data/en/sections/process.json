@@ -1,0 +1,18 @@
+{
+  "title": "How a visit goes.",
+  "description": "Three steps, from the booking to the mirror.",
+  "steps": [
+    {
+      "title": "Book",
+      "description": "Pick a barber, a service and a time. It takes one minute."
+    },
+    {
+      "title": "Consultation",
+      "description": "The barber asks what you want and checks the hair and the beard before the first cut."
+    },
+    {
+      "title": "Finish",
+      "description": "Styling, a check of the back and sides, and advice on products for home."
+    }
+  ]
+}

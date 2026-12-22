@@ -1,0 +1,22 @@
+{
+  "fullName": "Blade Barbershop Sp. z o.o.",
+  "name": "Blade Barbershop",
+  "branding": {
+    "icon": "leaf",
+    "font": "Bricolage Grotesque",
+    "tagline": "Strzyżenie, broda i golenie w Gdyni.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Strzyżenie, broda i golenie w Gdyni.",
+  "email": "kontakt@blade-barber-gdynia.pl",
+  "phone": "+48 58 341 27 09",
+  "address": "ul. Świętojańska 24",
+  "zipCode": "81-391",
+  "city": "Gdynia",
+  "socials": {
+    "instagram": "https://www.instagram.com/blade.barber.gdynia/"
+  },
+  "hours": "Poniedziałek do piątku, 9:00 do 20:00. Sobota, 9:00 do 16:00. Niedziela zamknięte."
+}

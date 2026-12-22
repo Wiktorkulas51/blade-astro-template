@@ -1,0 +1,18 @@
+{
+  "title": "Jak wygląda wizyta.",
+  "description": "Trzy kroki, od rezerwacji do lustra.",
+  "steps": [
+    {
+      "title": "Rezerwacja",
+      "description": "Wybierz barbera, usługę i godzinę. Zajmuje to minutę."
+    },
+    {
+      "title": "Konsultacja",
+      "description": "Barber pyta, czego chcesz, i ogląda włosy oraz brodę przed pierwszym cięciem."
+    },
+    {
+      "title": "Wykończenie",
+      "description": "Stylizacja, kontrola z tyłu i z boków oraz rada, jakie produkty wybrać do domu."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact and opening hours | Blade Barbershop, Gdynia",
+    "description": "Address, opening hours and directions to Blade Barbershop in Gdynia. Book online or call the shop."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Barbershop interior with chairs and a window onto a tenement building"
+  },
+  "contactCard": {
+    "title": "Talk to us directly",
+    "phone": "Phone",
+    "email": "Email",
+    "hours": "Opening hours",
+    "address": "Address"
+  },
+  "tagline": "Contact",
+  "title": "Come in or book in advance.",
+  "lead": "You can walk in when a chair is free, or book a barber online. We answer the phone during opening hours.",
+  "sections": [
+    {
+      "heading": "Getting here",
+      "body": "From Gdynia Główna station it is a short walk along Świętojańska street. There is paid parking on the street and in the car park next to the station."
+    },
+    {
+      "heading": "Questions before a visit",
+      "body": "Write to us about a cut, a beard or a child's haircut. We reply within one working day."
+    }
+  ]
+}

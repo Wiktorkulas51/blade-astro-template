@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Terms of Service",
+    "description": "Terms for bookings and visits at Blade Barbershop in Gdynia."
+  },
+  "label": "Terms",
+  "tagline": "Legal",
+  "title": "Terms of Service.",
+  "lead": "These terms explain how bookings, cancellations, payments and complaints work at the barbershop.",
+  "sections": [
+    {
+      "heading": "General",
+      "body": "These terms apply to bookings made on the website, by phone and in person at Blade Barbershop, ul. Świętojańska 24, 81-391 Gdynia, run by Blade Barbershop Ltd. By booking a visit you accept these terms."
+    },
+    {
+      "heading": "Booking a visit",
+      "body": "A booking holds the chair with the chosen barber for the selected time. We confirm each booking by text message or phone. If you choose any barber, we assign the first one free at that time."
+    },
+    {
+      "heading": "Cancelling and moving a visit",
+      "body": "Please cancel or move your visit at least 2 hours before it starts, by phone or by replying to the confirmation. If you miss two visits without notice, we may ask for a deposit with future bookings."
+    },
+    {
+      "heading": "Late arrival",
+      "body": "If you arrive more than 15 minutes late, the barber may shorten the service so the next client does not wait, or offer a new time. The full price of the booked service applies."
+    },
+    {
+      "heading": "Prices and payment",
+      "body": "Prices on the website are in Polish zloty and include VAT. The price may be higher for very long or thick hair, and the barber will tell you before starting. You can pay by card, phone or cash. Products are sold at the prices shown in the barbershop."
+    },
+    {
+      "heading": "Children",
+      "body": "We cut children from the age of 6. Children under 13 come with a parent or guardian, who stays in the barbershop during the visit."
+    },
+    {
+      "heading": "Complaints",
+      "body": "If you are not happy with a haircut or beard trim, tell us within 7 days. We will correct it free of charge or reply to a written complaint sent to kontakt@blade-barber-gdynia.pl within 14 days."
+    },
+    {
+      "heading": "Final provisions",
+      "body": "Matters not covered by these terms are governed by Polish law, in particular the Civil Code and the Consumer Rights Act. We may update these terms, and the version published on the day of booking applies to that visit."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "A local shop that keeps its word.",
+  "description": "We have been cutting hair on Świętojańska street for nine years. Regulars book the same barber every time, and the phone is answered by the people who work in the shop.",
+  "image": {
+    "src": "/images/demo/interior-1.webp",
+    "alt": "Barbershop interior with chairs and a window onto a tenement building",
+    "placeholder": "Barbershop interior, 4:5."
+  },
+  "stats": [
+    {
+      "value": "9",
+      "label": "years on Świętojańska"
+    },
+    {
+      "value": "4 000+",
+      "label": "visits a year"
+    },
+    {
+      "value": "4.9",
+      "label": "average rating"
+    }
+  ]
+}

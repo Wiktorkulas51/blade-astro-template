@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Send request",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment.",
+  "successTitle": "Request received",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. We will confirm your visit by phone or email.",
+  "errorMessage": "Something went wrong. Please call us or try again later.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form, you accept the privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Ask a question",
+  "intro": "Not sure which cut fits you? Write to us and we will reply within one working day.",
+  "endpoint": "",
+  "demoMessage": "The form does not send messages yet, so please call us with your question.",
+  "serviceField": {
+    "name": "service",
+    "label": "Service",
+    "placeholder": "Choose a service",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "I consent to the processing of my data to answer my question, as described in the",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "First name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Michał",
+      "autoComplete": "given-name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": false,
+      "placeholder": "+48 500 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": true,
+      "placeholder": "michal.nowak@poczta.pl",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Tell us what you have in mind.",
+      "rows": 5
+    }
+  ]
+}

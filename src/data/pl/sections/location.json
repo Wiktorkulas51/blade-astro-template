@@ -1,0 +1,70 @@
+{
+  "title": "Znajdziesz nas przy Świętojańskiej.",
+  "description": "Krótki spacer od dworca Gdynia Główna, przy głównej ulicy śródmieścia.",
+  "address": {
+    "street": "ul. Świętojańska 24",
+    "zipCode": "81-391",
+    "city": "Gdynia"
+  },
+  "mapHref": "https://www.google.com/maps/search/?api=1&query=Blade%20Barbershop%2C%20ul.%20%C5%9Awi%C4%99toja%C5%84ska%2024%2C%2081-391%20Gdynia",
+  "todayLabel": "Dziś",
+  "closedLabel": "Zamknięte",
+  "hours": [
+    {
+      "day": "Poniedziałek",
+      "short": "Pn",
+      "open": "9:00 do 20:00"
+    },
+    {
+      "day": "Wtorek",
+      "short": "Wt",
+      "open": "9:00 do 20:00"
+    },
+    {
+      "day": "Środa",
+      "short": "Śr",
+      "open": "9:00 do 20:00"
+    },
+    {
+      "day": "Czwartek",
+      "short": "Cz",
+      "open": "9:00 do 20:00"
+    },
+    {
+      "day": "Piątek",
+      "short": "Pt",
+      "open": "9:00 do 20:00"
+    },
+    {
+      "day": "Sobota",
+      "short": "So",
+      "open": "9:00 do 16:00"
+    },
+    {
+      "day": "Niedziela",
+      "short": "Nd",
+      "closed": true
+    }
+  ],
+  "transit": [
+    {
+      "icon": "train",
+      "title": "Pociągiem SKM",
+      "text": "Stacja Gdynia Główna, 7 minut pieszo Świętojańską."
+    },
+    {
+      "icon": "car",
+      "title": "Samochodem",
+      "text": "Płatne parkowanie przy ulicy oraz parking podziemny w pobliżu."
+    },
+    {
+      "icon": "chair",
+      "title": "Wejście bez schodów",
+      "text": "Wejście z poziomu ulicy, bez stopni."
+    }
+  ],
+  "image": {
+    "src": "/images/demo/interior-1.webp",
+    "alt": "Wnętrze z fotelami i oknem na kamienicę"
+  }
+}

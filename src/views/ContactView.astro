@@ -1,0 +1,53 @@
+---
+// Kontakt: nagłówek, lokalizacja z godzinami i dojazdem, formularz pytania.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import Location from '@components/blade/Location.astro';
+import TextRows from '@components/blade/TextRows.astro';
+import BladeForm from '@components/blade/BladeForm.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+const locale = getLocale(Astro);
+const { contactPage, header } = getContent(locale);
+---
+
+<Layout title={contactPage.seo.title} description={contactPage.seo.description}>
+  <PageHead title={contactPage.title} lead={contactPage.lead} crumbs={[{ label: contactPage.label }]} action={{ label: header.cta.label, href: `${routePath('home', locale)}#booking` }} />
+  <Location />
+  <section class="blade-section b-contact">
+    <div class="blade-wrap b-contact__grid">
+      <TextRows sections={contactPage.sections} variant="prose" />
+      <BladeForm />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .b-contact {
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-contact__grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  /* TextRows ma własny odstęp sekcji; w tej kolumnie go zerujemy. */
+  .b-contact__grid :global(.b-text) {
+    padding: 0;
+  }
+
+  .b-contact__grid :global(.b-text .blade-wrap) {
+    padding: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .b-contact__grid {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+</style>

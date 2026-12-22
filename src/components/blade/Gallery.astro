@@ -1,0 +1,134 @@
+---
+// Galeria fryzur w kolumnach o różnych proporcjach zdjęć (masonry z CSS columns),
+// żeby kadry pionowe i poziome zostały w swoich proporcjach, bez przycinania do kwadratu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+interface Props {
+  showHead?: boolean;
+}
+const { showHead = true } = Astro.props;
+const locale = getLocale(Astro);
+const { gallery } = getContent(locale);
+// Proporcje kadrów, żeby kolumny nie skakały przy ładowaniu.
+const ratios: Record<string, string> = {
+  'cut-1': '4 / 5',
+  'cut-2': '3 / 2',
+  'cut-3': '1 / 1',
+  'cut-4': '2 / 3',
+  'cut-5': '1 / 1',
+  'cut-6': '1 / 1',
+};
+const ratioOf = (src: string) => ratios[src.split('/').pop()?.replace('.webp', '') ?? ''] ?? '4 / 5';
+// Kolejność pod trzy kolumny: wysoki kadr na początku każdej kolumny wyrównuje dół siatki.
+const order = ['cut-4', 'cut-3', 'cut-2', 'cut-1', 'cut-6', 'cut-5'];
+const items = [...gallery.items].sort((a, b) => {
+  const ia = order.findIndex((id) => a.src.includes(id));
+  const ib = order.findIndex((id) => b.src.includes(id));
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+---
+
+<section class="blade-section b-gallery" id="gallery">
+  <div class="blade-wrap">
+    {showHead && (
+      <div class="b-gallery__head">
+        <h2 class="blade-h2">{noOrphans(gallery.title)}</h2>
+        <div class="b-gallery__aside">
+          <p class="blade-lead">{gallery.description}</p>
+          <a class="blade-btn blade-btn--ghost" href={gallery.cta.href}>
+            <span>{gallery.cta.label}</span>
+            <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+          </a>
+        </div>
+      </div>
+    )}
+
+    <ul class="b-gallery__grid">
+      {items.map((item) => (
+        <li class="b-gallery__item">
+          <figure>
+            <div class="b-gallery__frame" style={`aspect-ratio: ${ratioOf(item.src)}`}>
+              <img src={item.src} alt={item.alt} loading="lazy" decoding="async" width="900" height="1100" />
+            </div>
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .b-gallery__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .b-gallery__aside {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+  }
+
+  .b-gallery__grid {
+    columns: 2;
+    column-gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .b-gallery__item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .b-gallery__item figure {
+    margin: 0;
+  }
+
+  .b-gallery__frame {
+    overflow: hidden;
+    border-radius: var(--blade-radius);
+    background: var(--blade-ink-raised);
+  }
+
+  .b-gallery__frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--blade-ease);
+  }
+
+  .b-gallery__item:hover .b-gallery__frame img {
+    transform: scale(1.04);
+  }
+
+  .b-gallery__item figcaption {
+    padding-top: 0.6rem;
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  @media (min-width: 900px) {
+    .b-gallery__head {
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .b-gallery__grid {
+      columns: 3;
+      column-gap: 1.5rem;
+    }
+
+    .b-gallery__item {
+      margin-bottom: 1.5rem;
+    }
+  }
+</style>

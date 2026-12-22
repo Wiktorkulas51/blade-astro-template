@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Polityka prywatności",
+    "description": "Jak Blade Barbershop przetwarza dane osobowe na tej stronie i przy rezerwacji."
+  },
+  "label": "Prywatność",
+  "tagline": "Prawne",
+  "title": "Polityka prywatności.",
+  "lead": "Ten dokument wyjaśnia, jakie dane osobowe zbieramy przez stronę i przy rezerwacji, po co, jak długo je przechowujemy i jakie masz prawa.",
+  "sections": [
+    {
+      "heading": "Administrator danych",
+      "body": "Administratorem Twoich danych osobowych jest Blade Barbershop Sp. z o.o., ul. Świętojańska 24, 81-391 Gdynia. W sprawach dotyczących danych napisz na kontakt@blade-barber-gdynia.pl albo zadzwoń pod +48 58 341 27 09."
+    },
+    {
+      "heading": "Jakie dane zbieramy",
+      "body": "Przy rezerwacji wizyty lub wysłaniu wiadomości zbieramy imię, numer telefonu, adres e-mail, jeśli go podasz, wybranego barbera, usługę i godzinę oraz treść wiadomości. Dostawca hostingu zapisuje standardowe dane połączenia, takie jak adres IP, rodzaj przeglądarki i czas wizyty."
+    },
+    {
+      "heading": "Po co je wykorzystujemy",
+      "body": "Dane służą do potwierdzenia i obsługi wizyty, kontaktu, gdy zmieni się barber lub godzina, oraz do odpowiedzi na pytania. Podstawą prawną są działania podejmowane na Twoje żądanie przed wykonaniem usługi i samo jej wykonanie (art. 6 ust. 1 lit. b RODO) oraz nasz prawnie uzasadniony interes, czyli prowadzenie zakładu i bezpieczeństwo strony (art. 6 ust. 1 lit. f RODO)."
+    },
+    {
+      "heading": "Marketing",
+      "body": "Nie wysyłamy newslettera ani ofert, jeśli sam się na nie nie zapiszesz. Z subskrypcji możesz zrezygnować w każdej chwili przez link w wiadomości albo pisząc do nas."
+    },
+    {
+      "heading": "Jak długo przechowujemy dane",
+      "body": "Dane rezerwacji przechowujemy przez czas potrzebny do wykonania wizyty, a potem do 12 miesięcy, żeby rozpatrzyć ewentualną reklamację i pamiętać Twoją stałą usługę. Wiadomości przechowujemy do zamknięcia sprawy. Logi serwera usuwamy po 30 dniach."
+    },
+    {
+      "heading": "Kto otrzymuje dane",
+      "body": "Dane przetwarza wyłącznie zespół zakładu oraz firmy, które nas wspierają: hosting strony, poczta e-mail i narzędzia do rezerwacji. Działają na nasze polecenie, na podstawie umów powierzenia przetwarzania danych. Nie sprzedajemy danych osobowych."
+    },
+    {
+      "heading": "Twoje prawa",
+      "body": "Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, wniesienia sprzeciwu oraz przeniesienia danych. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych w Warszawie."
+    },
+    {
+      "heading": "Zmiany polityki",
+      "body": "Aktualizujemy ten dokument, gdy zmienia się sposób przetwarzania danych. Obowiązująca wersja jest zawsze opublikowana na tej stronie."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+// Galeria: nagłówek, siatka fryzur, krótki opis stylów i rezerwacja.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import Gallery from '@components/blade/Gallery.astro';
+import TextRows from '@components/blade/TextRows.astro';
+import Booking from '@components/blade/Booking.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { workPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={workPage.seo.title} description={workPage.seo.description}>
+  <PageHead title={workPage.title} lead={workPage.lead} crumbs={[{ label: workPage.label }]} action={workPage.cta} />
+  <Gallery showHead={false} />
+  <TextRows sections={workPage.sections} />
+  <Booking />
+</Layout>

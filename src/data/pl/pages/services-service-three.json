@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Golenie brzytwą w Gdyni | Blade Barbershop",
+    "description": "Golenie brzytwą na gorąco w Gdyni, 90 zł, około 40 minut."
+  },
+  "label": "Golenie brzytwą",
+  "heroImage": {
+    "alt": "Golenie brzytwą na gorąco, piana i ręcznik",
+    "note": "90 zł, około 40 minut"
+  },
+  "tagline": "Usługi, golenie brzytwą",
+  "title": "Brzytwa, gorące ręczniki i żadnego pośpiechu.",
+  "lead": "Stare rzemiosło golenia: skórę przygotowujemy gorącymi ręcznikami, a brzytwa idzie zgodnie z włosem.",
+  "sections": [
+    {
+      "heading": "Przygotowanie",
+      "body": "Gorące ręczniki zmiękczają zarost i otwierają pory. Barber ogląda skórę przed pierwszym pociągnięciem."
+    },
+    {
+      "heading": "Golenie",
+      "body": "Brzytwa, krótkie pociągnięcia, pod włos i z włosem. Wykończenie jest chłodne i spokojne."
+    },
+    {
+      "heading": "Pielęgnacja",
+      "body": "Balsam po goleniu i rada, co pasuje do Twojej skóry. Cena 90 zł, około 40 minut."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  },
+  "bookingId": "golenie-brzytwa",
+  "recommendedBarber": "bartosz",
+  "recommendedNote": "Bartosz golenie brzytwą wykonuje od dziewięciu lat i to jego główna specjalizacja.",
+  "processTitle": "Przebieg wizyty",
+  "includes": [
+    "Gorące ręczniki przed goleniem",
+    "Golenie brzytwą",
+    "Balsam po goleniu"
+  ]
+}

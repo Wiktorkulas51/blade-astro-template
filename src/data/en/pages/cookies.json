@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Cookies",
+    "description": "How Blade Barbershop uses cookies on this website."
+  },
+  "label": "Cookies",
+  "tagline": "Legal",
+  "title": "Cookies.",
+  "lead": "This page explains which cookies and similar technologies the website uses and how you can manage them.",
+  "sections": [
+    {
+      "heading": "What cookies are",
+      "body": "Cookies are small text files that a website saves in your browser. Similar technologies, such as local storage, work the same way. They let a site remember settings between pages and visits."
+    },
+    {
+      "heading": "Necessary cookies",
+      "body": "The website uses only the technical data it needs to work and to load pages smoothly as you move between them. This data does not identify you and does not require consent. Your booking choices are not saved in the browser."
+    },
+    {
+      "heading": "Analytics and marketing",
+      "body": "We do not use analytics, advertising or social media tracking cookies. If we add such tools in the future, they will stay off until you accept them in a cookie banner, and this page will list them."
+    },
+    {
+      "heading": "Third party services",
+      "body": "Links to Google Maps and Instagram take you to services that set their own cookies under their own policies. Nothing from them is loaded until you click the link."
+    },
+    {
+      "heading": "Managing cookies",
+      "body": "You can delete stored cookies and block new ones in your browser settings at any time. Blocking necessary data may stop some parts of the site from working as intended."
+    },
+    {
+      "heading": "Contact",
+      "body": "Questions about cookies can be sent to kontakt@blade-barber-gdynia.pl. More about how we handle personal data is in the privacy policy."
+    }
+  ]
+}

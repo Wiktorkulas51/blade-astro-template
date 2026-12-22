@@ -1,0 +1,8 @@
+{
+  "title": "Zarezerwuj kolejne strzyżenie w minutę.",
+  "description": "Wybierz barbera i godzinę. Jeśli najpierw masz pytanie, napisz do nas.",
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  }
+}

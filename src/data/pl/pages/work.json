@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Galeria strzyżeń | Blade Barbershop, Gdynia",
+    "description": "Strzyżenia, brody i golenia wykonane w Blade Barbershop w Gdyni. Zdjęcia z fotela."
+  },
+  "label": "Galeria",
+  "heroImage": {
+    "alt": "Detal stanowiska z brzytwami i grzebieniami"
+  },
+  "tagline": "Galeria",
+  "title": "Fryzury z fotela.",
+  "lead": "Zdjęcia z zakładu z tego sezonu. Każde strzyżenie zaczyna się od konsultacji, a kończy kontrolą w lustrze.",
+  "sections": [
+    {
+      "heading": "Klasyczne i nowoczesne",
+      "body": "Przedziałki, low fade i buzz cut. Czyste linie, które trzymają formę przez kilka tygodni."
+    },
+    {
+      "heading": "Brody",
+      "body": "Przycięte linie, ostre szyje i brody ukształtowane do twarzy."
+    },
+    {
+      "heading": "Golenia",
+      "body": "Gorące ręczniki, brzytwa i spokojne wykończenie."
+    }
+  ],
+  "cta": {
+    "label": "Umów na tę fryzurę",
+    "href": "/#booking"
+  }
+}

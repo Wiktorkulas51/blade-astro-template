@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Haircut gallery | Blade Barbershop, Gdynia",
+    "description": "Haircuts, beards and shaves done at Blade Barbershop in Gdynia. Photos from the chair."
+  },
+  "label": "Gallery",
+  "heroImage": {
+    "alt": "Barber station detail with razors and combs"
+  },
+  "tagline": "Gallery",
+  "title": "Cuts from the chair.",
+  "lead": "Photos from the shop this season. Every cut starts with a consultation and ends with a check in the mirror.",
+  "sections": [
+    {
+      "heading": "Classic and modern",
+      "body": "Side parts, low fades and buzz cuts. Clean lines that hold their shape for weeks."
+    },
+    {
+      "heading": "Beards",
+      "body": "Trimmed lines, sharp necks and beards shaped to the face."
+    },
+    {
+      "heading": "Shaves",
+      "body": "Hot towels, a straight razor and a calm finish."
+    }
+  ],
+  "cta": {
+    "label": "Book this cut",
+    "href": "/#booking"
+  }
+}

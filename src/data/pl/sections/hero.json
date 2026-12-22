@@ -1,0 +1,22 @@
+{
+  "title": "Strzyżenie, na które nie czekasz.",
+  "description": "Wybierz barbera, usługę i godzinę w minutę. Strzyżenie męskie, broda i golenie brzytwą na Świętojańskiej w Gdyni.",
+  "primaryCta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  },
+  "secondaryCta": {
+    "label": "Zobacz usługi",
+    "href": "/services/"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 212 opinii"
+  },
+  "image": {
+    "src": "/images/demo/hero-barber.webp",
+    "alt": "Barber w ciemnym fartuchu w gdyńskim barbershopie",
+    "placeholder": "Barber wycięty z tła, przed ciemną ścianą."
+  },
+  "imageNote": "Najbliższy wolny termin"
+}

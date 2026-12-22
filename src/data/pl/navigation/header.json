@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "label": "Barberzy",
+      "href": "/barbers/"
+    },
+    {
+      "label": "Usługi",
+      "href": "/services/",
+      "children": [
+        {
+          "label": "Strzyżenie męskie",
+          "href": "/services/mens-haircut/"
+        },
+        {
+          "label": "Strzyżenie i broda",
+          "href": "/services/haircut-and-beard/"
+        },
+        {
+          "label": "Golenie brzytwą",
+          "href": "/services/hot-towel-shave/"
+        }
+      ]
+    },
+    {
+      "label": "Galeria",
+      "href": "/gallery/"
+    },
+    {
+      "label": "Kontakt",
+      "href": "/contact/"
+    }
+  ],
+  "cta": {
+    "label": "Rezerwuj",
+    "href": "/#booking",
+    "hoverLabel": "Zarezerwuj barbera"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Nawigacja główna",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}

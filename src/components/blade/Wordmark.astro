@@ -1,0 +1,34 @@
+---
+// Wordmark BLADE jako ścieżka SVG (Bricolage Grotesque 800, szerokość 75), wygenerowana
+// z fontu z usuniętymi nakładkami konturów. Obrys tekstu w foncie zmiennym pokazywałby
+// wewnętrzne linie glifów, a ścieżka daje czysty kontur do wersji „w obrysie”.
+interface Props {
+  class?: string;
+  /** fill: pełne litery, line: sam kontur. */
+  mode?: 'fill' | 'line';
+}
+const { class: className, mode = 'fill' } = Astro.props;
+---
+
+<svg class:list={['blade-wordmark', `blade-wordmark--${mode}`, className]} viewBox="20 -660 1963 660" aria-hidden="true" focusable="false">
+  <path d="M20 0V-660H204Q245 -660 280.0 -649.0Q315 -638 341.5 -616.0Q368 -594 383.0 -561.0Q398 -528 398 -483Q398 -440 383.5 -410.0Q369 -380 341.5 -363.0Q314 -346 275 -340V-331Q346 -323 384.5 -285.5Q423 -248 423 -176Q423 -117 397.0 -78.0Q371 -39 324.5 -19.5Q278 0 214 0ZM173 -118H198Q232 -118 249.0 -137.5Q266 -157 266 -195Q266 -236 246.0 -259.5Q226 -283 193 -283H173ZM173 -379H190Q220 -379 233.0 -399.5Q246 -420 246 -460Q246 -501 232.5 -521.5Q219 -542 191 -542H173ZM458 0V-660H614V-130H765V0ZM782 0 892 -660H1110L1219 0H1059L1047 -110H953L943 0ZM1037 -210 1002 -543H994L963 -210ZM1251 0V-660H1411Q1484 -660 1536.5 -621.5Q1589 -583 1617.5 -509.0Q1646 -435 1646 -329Q1646 -242 1630.5 -183.0Q1615 -124 1589.5 -87.5Q1564 -51 1534.5 -32.0Q1505 -13 1476.5 -6.5Q1448 0 1426 0ZM1405 -537V-123H1420Q1442 -123 1458.0 -139.0Q1474 -155 1483.0 -200.0Q1492 -245 1492 -330Q1492 -396 1487.0 -436.5Q1482 -477 1472.0 -499.0Q1462 -521 1448.0 -529.0Q1434 -537 1417 -537ZM1691 0V-660H1983V-534H1846V-393H1957V-278H1846V-126H1983V0Z" vector-effect="non-scaling-stroke" />
+</svg>
+
+<style>
+  .blade-wordmark {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .blade-wordmark--fill path {
+    fill: currentColor;
+  }
+
+  .blade-wordmark--line path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--wordmark-stroke, 1.5px);
+  }
+</style>

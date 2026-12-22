@@ -1,0 +1,187 @@
+---
+// Menu mobilne Blade: pełny ekran ciepłej czerni z dużymi linkami, godzinami,
+// telefonem i rezerwacją. Otwieranie, fokus i Escape obsługuje src/scripts/drawer.ts.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import BladeLogo from './BladeLogo.astro';
+import BladeIcon from './BladeIcon.astro';
+
+const locale = getLocale(Astro);
+const { header, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<div id="site-nav-drawer" class="blade-drawer" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+  <div class="blade-drawer__top blade-wrap">
+    <BladeLogo />
+    <button type="button" class="blade-drawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+      <BladeIcon name="close" />
+    </button>
+  </div>
+
+  <nav class="blade-drawer__nav blade-wrap" aria-label={header.aria.navMain}>
+    <ul>
+      {header.items.map((item) => (
+        <li>
+          <a href={item.href} data-navbar-close>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="blade-drawer__foot blade-wrap">
+    <hr class="blade-razor" />
+    <a class="blade-btn" href={header.cta.href} data-navbar-close>
+      <span>{header.cta.label}</span>
+      <span class="blade-btn__dot"><BladeIcon name="arrow" /></span>
+    </a>
+    <a class="blade-drawer__phone" href={phoneHref}>
+      <BladeIcon name="phone" />
+      <span>{company.phone}</span>
+    </a>
+    <p class="blade-drawer__hours"><BladeIcon name="clock" /><span>{company.hours}</span></p>
+    <LanguageSwitcher tone="dark" />
+  </div>
+  <span class="blade-drawer__mark" aria-hidden="true">BLADE</span>
+</div>
+
+<style>
+  .blade-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden auto;
+    background: var(--blade-ink);
+    color: var(--blade-cream);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s var(--blade-ease), visibility 0s linear 0.35s;
+  }
+
+  .blade-drawer:global(.is-open) {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.35s var(--blade-ease);
+  }
+
+  /* The template badge sits above every layer and would cover the drawer contact details. */
+  :global(body:has(.blade-drawer.is-open) [data-template-demo-badge]) {
+    visibility: hidden;
+  }
+
+  .blade-drawer__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--blade-bar-h);
+  }
+
+  .blade-drawer__close {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid var(--blade-line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .blade-drawer__close :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .blade-drawer__nav {
+    position: relative;
+    z-index: 1;
+  }
+
+  .blade-drawer__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 1.5rem 0 0;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .blade-drawer__nav a {
+    display: block;
+    padding-block: 0.35rem;
+    font-family: var(--blade-font-display);
+    font-weight: 740;
+    font-stretch: 80%;
+    font-size: clamp(2.3rem, 11vw, 3.4rem);
+    line-height: 1.05;
+    color: var(--blade-cream);
+    text-decoration: none;
+  }
+
+  .blade-drawer__foot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 1.1rem;
+    justify-items: start;
+    margin-top: auto;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .blade-drawer__foot .blade-razor {
+    width: 100%;
+  }
+
+  .blade-drawer__phone,
+  .blade-drawer__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    color: var(--blade-cream);
+    text-decoration: none;
+  }
+
+  .blade-drawer__hours {
+    align-items: flex-start;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step--1);
+  }
+
+  .blade-drawer__phone :global(svg),
+  .blade-drawer__hours :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+
+  .blade-drawer__phone {
+    font-size: var(--blade-step-1);
+    font-weight: 600;
+  }
+
+  /* Pionowy wordmark wychodzi poza prawą krawędź, jak echo hero. */
+  .blade-drawer__mark {
+    position: absolute;
+    right: -0.12em;
+    top: 4.5rem;
+    font-family: var(--blade-font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: 38vw;
+    line-height: 0.8;
+    writing-mode: vertical-rl;
+    color: var(--blade-ink-raised);
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .blade-drawer {
+      display: none;
+    }
+  }
+</style>

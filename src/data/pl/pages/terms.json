@@ -1,0 +1,44 @@
+{
+  "seo": {
+    "title": "Regulamin",
+    "description": "Zasady rezerwacji i wizyt w Blade Barbershop w Gdyni."
+  },
+  "label": "Regulamin",
+  "tagline": "Prawne",
+  "title": "Regulamin.",
+  "lead": "Regulamin wyjaśnia, jak działają rezerwacje, odwołania, płatności i reklamacje w naszym zakładzie.",
+  "sections": [
+    {
+      "heading": "Postanowienia ogólne",
+      "body": "Regulamin dotyczy rezerwacji przez stronę, telefonicznie i na miejscu w Blade Barbershop, ul. Świętojańska 24, 81-391 Gdynia, prowadzonym przez Blade Barbershop Sp. z o.o. Rezerwując wizytę, akceptujesz ten regulamin."
+    },
+    {
+      "heading": "Rezerwacja wizyty",
+      "body": "Rezerwacja utrzymuje fotel u wybranego barbera na wskazaną godzinę. Każdą rezerwację potwierdzamy SMS-em albo telefonicznie. Przy wyborze dowolnego barbera przydzielamy pierwszego wolnego w tym czasie."
+    },
+    {
+      "heading": "Odwołanie i zmiana terminu",
+      "body": "Odwołaj albo przełóż wizytę co najmniej 2 godziny przed jej rozpoczęciem, telefonicznie lub w odpowiedzi na potwierdzenie. Po dwóch nieodwołanych wizytach możemy poprosić o zadatek przy kolejnych rezerwacjach."
+    },
+    {
+      "heading": "Spóźnienie",
+      "body": "Przy spóźnieniu ponad 15 minut barber może skrócić usługę, żeby kolejny klient nie czekał, albo zaproponować nowy termin. Obowiązuje pełna cena zarezerwowanej usługi."
+    },
+    {
+      "heading": "Ceny i płatność",
+      "body": "Ceny na stronie są podane w złotych i zawierają VAT. Przy bardzo długich lub gęstych włosach cena może być wyższa, o czym barber powie przed rozpoczęciem usługi. Płacisz kartą, telefonem albo gotówką. Kosmetyki sprzedajemy w cenach podanych w zakładzie."
+    },
+    {
+      "heading": "Dzieci",
+      "body": "Strzyżemy dzieci od 6 lat. Dzieci poniżej 13 lat przychodzą z rodzicem lub opiekunem, który zostaje w zakładzie podczas wizyty."
+    },
+    {
+      "heading": "Reklamacje",
+      "body": "Jeśli strzyżenie albo trymowanie brody nie spełnia Twoich oczekiwań, zgłoś to w ciągu 7 dni. Poprawimy je bezpłatnie albo odpowiemy na pisemną reklamację wysłaną na kontakt@blade-barber-gdynia.pl w ciągu 14 dni."
+    },
+    {
+      "heading": "Postanowienia końcowe",
+      "body": "W sprawach nieuregulowanych regulaminem stosuje się prawo polskie, w szczególności Kodeks cywilny i ustawę o prawach konsumenta. Możemy aktualizować regulamin, a dla danej wizyty obowiązuje wersja opublikowana w dniu rezerwacji."
+    }
+  ]
+}

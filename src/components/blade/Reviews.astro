@@ -1,0 +1,130 @@
+---
+// Opinie: wielka ocena po lewej, cytaty po prawej rozdzielone liniami brzytwy, bez kart.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+const locale = getLocale(Astro);
+const { testimonials } = getContent(locale);
+const [lead, ...rest] = testimonials.items;
+---
+
+<section class="blade-section b-reviews" id="reviews">
+  <div class="blade-wrap b-reviews__grid">
+    <div class="b-reviews__score">
+      <h2 class="blade-h3 b-reviews__title">{noOrphans(testimonials.title)}</h2>
+      <p class="b-reviews__big">{testimonials.rating.score}</p>
+      <p class="b-reviews__stars" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map(() => <BladeIcon name="star" />)}
+      </p>
+      <p class="blade-muted b-reviews__label">{testimonials.rating.label}</p>
+    </div>
+
+    <div class="b-reviews__quotes">
+      {lead && (
+        <figure class="b-reviews__quote b-reviews__quote--lead">
+          <blockquote>{noOrphans(lead.quote)}</blockquote>
+          <figcaption><strong>{lead.author}</strong> <span>{lead.role}</span></figcaption>
+        </figure>
+      )}
+      <div class="b-reviews__rest">
+        {rest.map((item) => (
+          <figure class="b-reviews__quote">
+            <blockquote>{noOrphans(item.quote)}</blockquote>
+            <figcaption><strong>{item.author}</strong> <span>{item.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .b-reviews {
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-reviews__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .b-reviews__title {
+    max-width: 14ch;
+  }
+
+  .b-reviews__big {
+    margin: 1.5rem 0 0;
+    font-family: var(--blade-font-display);
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(6rem, 4rem + 9vw, 12rem);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+  }
+
+  .b-reviews__stars {
+    display: flex;
+    gap: 0.25rem;
+    margin: 1rem 0 0.4rem;
+  }
+
+  .b-reviews__stars :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .b-reviews__label {
+    margin: 0;
+  }
+
+  .b-reviews__quote {
+    margin: 0;
+  }
+
+  .b-reviews__quote blockquote {
+    margin: 0;
+    font-size: var(--blade-step-1);
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .b-reviews__quote--lead blockquote {
+    font-family: var(--blade-font-display);
+    font-weight: 600;
+    font-stretch: 90%;
+    font-size: var(--blade-step-3);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .b-reviews__quote figcaption {
+    margin-top: 1rem;
+    font-size: var(--blade-step--1);
+  }
+
+  .b-reviews__quote figcaption span {
+    color: var(--blade-cream-soft);
+  }
+
+  .b-reviews__rest {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--blade-line);
+  }
+
+  @media (min-width: 900px) {
+    .b-reviews__grid {
+      grid-template-columns: 0.8fr 2fr;
+      gap: 5rem;
+    }
+
+    .b-reviews__rest {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

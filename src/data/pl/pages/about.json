@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Nasi barberzy | Blade Barbershop, Gdynia",
+    "description": "Czterech barberów Blade Barbershop w Gdyni, ze specjalizacjami i doświadczeniem."
+  },
+  "label": "Barberzy",
+  "heroImage": {
+    "alt": "Wnętrze z fotelami i oknem na kamienicę",
+    "note": "Dziewięć lat na Świętojańskiej"
+  },
+  "tagline": "Barberzy",
+  "title": "Ludzie za fotelem.",
+  "lead": "Czterech barberów, jeden zakład i prosta zasada: wychodzisz z fryzurą, o którą prosiłeś.",
+  "sections": [
+    {
+      "heading": "Kim jesteśmy",
+      "body": "Blade Barbershop strzyże na Świętojańskiej w Gdyni od 2017 roku. Tomasz, Kamil, Bartosz i Jakub pracują tu na pełny etat i każdy ma wyraźną specjalizację."
+    },
+    {
+      "heading": "Jak pracujemy",
+      "body": "Przed pierwszym cięciem pytamy, czego chcesz, oglądamy włosy i omawiamy możliwości. Nie zaczynamy od maszynki, zanim nie ustalicie planu."
+    },
+    {
+      "heading": "Co obiecujemy",
+      "body": "Cena podana przy rezerwacji to cena, którą płacisz. Jeśli efekt Cię nie zadowoli, poprawiamy go podczas tej samej wizyty bez dopłaty."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  }
+}

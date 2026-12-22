@@ -1,0 +1,24 @@
+{
+  "title": "Wracają po kolejne cięcie.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnia z 212 opinii"
+  },
+  "items": [
+    {
+      "quote": "Umówiłem się online w autobusie i dostałem termin u Tomasza tego samego dnia. Strzyżenie dokładnie takie, jak chciałem.",
+      "author": "Piotr",
+      "role": "Klasyczne strzyżenie u Tomasza"
+    },
+    {
+      "quote": "Kamil słuchał przez dwie minuty, zanim wziął maszynkę. Fade to najlepsze, jakie miałem od lat.",
+      "author": "Marcin",
+      "role": "Fade u Kamila"
+    },
+    {
+      "quote": "Golenie brzytwą u Bartosza to rytuał. Wychodzę spokojny i gładki, a cenę znam, zanim usiądę.",
+      "author": "Adam",
+      "role": "Golenie brzytwą"
+    }
+  ]
+}

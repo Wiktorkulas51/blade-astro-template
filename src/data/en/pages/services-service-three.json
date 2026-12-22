@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Hot towel shave in Gdynia | Blade Barbershop",
+    "description": "Hot towel shave with a straight razor in Gdynia, 90 zł, about 40 minutes."
+  },
+  "label": "Hot towel shave",
+  "heroImage": {
+    "alt": "Hot towel straight razor shave with lather",
+    "note": "90 zł, about 40 minutes"
+  },
+  "tagline": "Services, hot towel shave",
+  "title": "A straight razor, hot towels and no rush.",
+  "lead": "The old ritual of a shave: the skin is prepared with hot towels, then the razor follows the grain.",
+  "sections": [
+    {
+      "heading": "Preparation",
+      "body": "Hot towels soften the beard and open the pores. The barber checks the skin before the first pass."
+    },
+    {
+      "heading": "The shave",
+      "body": "A straight razor, in short passes, against and with the grain. The finish is cool and calm."
+    },
+    {
+      "heading": "Aftercare",
+      "body": "Balm after the shave and advice on what suits your skin. Price 90 zł, about 40 minutes."
+    }
+  ],
+  "cta": {
+    "label": "Book a visit",
+    "href": "/#booking"
+  },
+  "bookingId": "golenie-brzytwa",
+  "recommendedBarber": "bartosz",
+  "recommendedNote": "Bartosz has nine years in the trade and shaves with a straight razor most days.",
+  "processTitle": "How the visit goes",
+  "includes": [
+    "Hot towels before the shave",
+    "Straight razor shave",
+    "Aftershave balm"
+  ]
+}

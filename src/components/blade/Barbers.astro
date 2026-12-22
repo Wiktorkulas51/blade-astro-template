@@ -1,0 +1,177 @@
+---
+// Barberzy jako duże portrety: imię, specjalizacja, staż i najbliższy wolny termin.
+// Przycisk przy terminie otwiera rezerwację z tym barberem już wybranym.
+import { bookingData, getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+import BladeIcon from './BladeIcon.astro';
+
+interface Props {
+  /** Nagłówek sekcji; na podstronie zespołu nagłówek daje PageHead. */
+  showHead?: boolean;
+}
+const { showHead = true } = Astro.props;
+const locale = getLocale(Astro);
+const { barbers, booking } = getContent(locale);
+const home = routePath('home', locale);
+const people = barbers.items.map((item) => {
+  const data = bookingData.barbers.find((b) => b.id === item.id);
+  return { ...item, photo: data?.photo ?? '', nextFree: data?.nextFree };
+});
+const dayLabel = (day: number) => booking.dayLabels[day] ?? booking.dayLabels.at(-1);
+---
+
+<section class="blade-section b-barbers" id="barbers">
+  <div class="blade-wrap">
+    {showHead && (
+      <div class="blade-section__head blade-section__head--split">
+        <h2 class="blade-h2">{noOrphans(barbers.title)}</h2>
+        <p class="blade-lead">{barbers.description}</p>
+      </div>
+    )}
+
+    <ul class="b-barbers__list">
+      {people.map((person) => (
+        <li class="b-barbers__item">
+          <figure class="b-barbers__photo">
+            <img src={person.photo} alt={person.name} width="800" height="1000" loading="lazy" decoding="async" />
+          </figure>
+          <div class="b-barbers__body">
+            <h3 class="b-barbers__name">{person.name}</h3>
+            <p class="b-barbers__specialty">{person.specialty}</p>
+            <p class="b-barbers__exp">{person.experience}</p>
+            <hr class="blade-razor" />
+            <a class="b-barbers__book" href={`${home}?barber=${person.id}#booking`}>
+              {person.nextFree && (
+                <span class={person.nextFree.day === 0 ? 'blade-free' : 'b-barbers__later'}>
+                  {person.nextFree.day === 0 ? barbers.freeTodayLabel : dayLabel(person.nextFree.day)}
+                  <strong>{person.nextFree.time}</strong>
+                </span>
+              )}
+              <span class="blade-round" aria-hidden="true"><BladeIcon name="arrow" /></span>
+              <span class="blade-sr">{barbers.bookLabel} {person.name}</span>
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .b-barbers {
+    padding-top: clamp(5rem, 10vw, 9rem);
+  }
+
+  /* Na telefonie portrety przewijają się w poziomie, zamiast tworzyć długą kolumnę. */
+  .b-barbers__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78%, 18rem);
+    gap: 1rem;
+    margin: 0 calc(var(--blade-gutter) * -1);
+    padding: 0 var(--blade-gutter) 0.5rem;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--blade-gutter);
+    scrollbar-width: none;
+  }
+
+  /* Positioned so the absolute screen-reader label stays inside the scroller instead of widening the page. */
+  .b-barbers__item {
+    position: relative;
+    scroll-snap-align: start;
+  }
+
+  .b-barbers__photo {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: var(--blade-radius);
+    background: var(--blade-ink-raised);
+  }
+
+  .b-barbers__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s var(--blade-ease), filter 0.6s var(--blade-ease);
+    filter: saturate(0.92);
+  }
+
+  .b-barbers__item:hover .b-barbers__photo img {
+    transform: scale(1.035);
+    filter: saturate(1.05);
+  }
+
+  .b-barbers__body {
+    padding-top: 1.25rem;
+  }
+
+  .b-barbers__name {
+    margin: 0;
+    font-family: var(--blade-font-display);
+    font-weight: 760;
+    font-stretch: 80%;
+    font-size: var(--blade-step-3);
+    line-height: 1;
+  }
+
+  .b-barbers__specialty {
+    margin: 0.6rem 0 0;
+    font-weight: 600;
+  }
+
+  .b-barbers__exp {
+    margin: 0.15rem 0 1.1rem;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step--1);
+  }
+
+  .b-barbers__book {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .b-barbers__book strong {
+    margin-left: 0.25rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .b-barbers__later {
+    font-size: var(--blade-step--1);
+    color: var(--blade-cream-soft);
+  }
+
+  .b-barbers__book:hover .blade-round {
+    background: var(--blade-bottle);
+    border-color: var(--blade-bottle);
+  }
+
+  .b-barbers__book:hover .blade-round :global(svg) {
+    transform: rotate(-45deg);
+  }
+
+  /* Na szerokim ekranie co drugi portret niżej: rząd ludzi zamiast siatki kart. */
+  @media (min-width: 1024px) {
+    .b-barbers__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.5rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .b-barbers__item:nth-child(even) {
+      margin-top: 4rem;
+    }
+  }
+</style>

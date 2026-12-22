@@ -1,0 +1,102 @@
+---
+// Bloki tekstu podstron: nagłówek po lewej, treść po prawej, rozdzielone liniami brzytwy.
+// Opcjonalne zdjęcie stoi obok listy (o nas) albo jej nie ma (strony prawne).
+import { noOrphans } from '@/utils/typography';
+
+interface Props {
+  sections: { heading: string; body: string }[];
+  image?: { src: string; alt: string };
+  /** prose: węższa kolumna do dłuższych tekstów prawnych. */
+  variant?: 'rows' | 'prose';
+}
+const { sections, image, variant = 'rows' } = Astro.props;
+---
+
+<section class="blade-section b-text" class:list={[`b-text--${variant}`, image && 'b-text--image']}>
+  <div class="blade-wrap b-text__grid">
+    <div class="b-text__list">
+      {sections.map((section) => (
+        <article class="b-text__row">
+          <h2 class="blade-h3">{noOrphans(section.heading)}</h2>
+          <p>{noOrphans(section.body)}</p>
+        </article>
+      ))}
+    </div>
+    {image && (
+      <figure class="b-text__photo">
+        <img src={image.src} alt={image.alt} width="800" height="1000" loading="lazy" decoding="async" />
+      </figure>
+    )}
+  </div>
+</section>
+
+<style>
+  .b-text__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .b-text__row {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--blade-line);
+  }
+
+  .b-text__row:last-child {
+    border-bottom: 1px solid var(--blade-line);
+  }
+
+  .b-text__row p {
+    margin: 0;
+    max-width: 38rem;
+    color: var(--blade-cream-soft);
+    font-size: var(--blade-step-1);
+    line-height: 1.55;
+  }
+
+  .b-text--prose .b-text__row p {
+    font-size: var(--blade-step-0);
+    line-height: 1.7;
+  }
+
+  .b-text__photo {
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--blade-radius-lg);
+  }
+
+  .b-text__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 900px) {
+    .b-text__row {
+      grid-template-columns: minmax(12rem, 0.8fr) 1.6fr;
+      gap: 3rem;
+    }
+
+    .b-text--image .b-text__grid {
+      grid-template-columns: 1.6fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .b-text--image .b-text__row {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .b-text__photo {
+      position: sticky;
+      top: calc(var(--blade-bar-h) + 2rem);
+    }
+
+    .b-text--prose .b-text__grid {
+      max-width: 60rem;
+    }
+  }
+</style>

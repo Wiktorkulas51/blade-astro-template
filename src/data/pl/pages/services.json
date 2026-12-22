@@ -1,0 +1,43 @@
+{
+  "seo": {
+    "title": "Usługi i ceny | Blade Barbershop, Gdynia",
+    "description": "Strzyżenie męskie, trymowanie brody, golenie brzytwą i strzyżenie dziecięce w Gdyni. Ceny i czas na jednej liście."
+  },
+  "label": "Usługi",
+  "heroImage": {
+    "alt": "Low fade z teksturą na górze, widok z boku"
+  },
+  "tagline": "Usługi",
+  "title": "Ceny i czas na jednej liście.",
+  "lead": "Wybierz pojedynczą usługę albo połącz strzyżenie z brodą. Każda cena jest widoczna przed rezerwacją.",
+  "sections": [
+    {
+      "heading": "Strzyżenie męskie, od 80 zł",
+      "body": "Około 45 minut. Strzyżenie, mycie i stylizacja u barbera, którego wybierzesz."
+    },
+    {
+      "heading": "Strzyżenie i broda, 130 zł",
+      "body": "Około 75 minut. Pełny zestaw dla całej twarzy."
+    },
+    {
+      "heading": "Trymowanie brody, 60 zł",
+      "body": "Około 30 minut. Kształtowanie i przycinanie, na końcu olejek."
+    },
+    {
+      "heading": "Golenie brzytwą, 90 zł",
+      "body": "Około 40 minut. Brzytwa i gorące ręczniki."
+    },
+    {
+      "heading": "Strzyżenie maszynką, 60 zł",
+      "body": "Około 30 minut. Jedna długość albo fade maszynką."
+    },
+    {
+      "heading": "Strzyżenie dziecięce do 12 lat, 60 zł",
+      "body": "Około 30 minut. Spokojne strzyżenie dla dzieci do 12 lat."
+    }
+  ],
+  "cta": {
+    "label": "Zarezerwuj wizytę",
+    "href": "/#booking"
+  }
+}

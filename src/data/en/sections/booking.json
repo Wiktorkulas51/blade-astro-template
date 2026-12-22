@@ -1,0 +1,27 @@
+{
+  "title": "Book in three steps.",
+  "description": "Pick a barber, a service and a time. We confirm the visit by phone or email.",
+  "steps": {
+    "barber": "Barber",
+    "service": "Service",
+    "time": "Time"
+  },
+  "anyBarber": "Any barber",
+  "noSlots": "No free slots this day.",
+  "summaryTitle": "Your visit",
+  "summaryBarber": "Barber",
+  "summaryService": "Service",
+  "summaryTime": "Time",
+  "summaryDuration": "Duration",
+  "summaryTotal": "Price",
+  "summaryEmpty": "Choose a barber, a service and a time to see the summary.",
+  "minutesLabel": "min",
+  "dayLabels": [
+    "Today",
+    "Tomorrow"
+  ],
+  "nextButton": "Next",
+  "backButton": "Back",
+  "submitButton": "Confirm visit",
+  "dataNote": "Online booking opens soon, so please call us to confirm the slot."
+}

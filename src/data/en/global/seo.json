@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Blade Barbershop | Haircuts and beards in Gdynia",
+  "defaultDescription": "Men's haircuts, beard trims and hot towel shaves in Gdynia, near the Gdynia Główna station. Pick a barber and book in one minute.",
+  "defaultOgImage": "/og-blade.webp",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

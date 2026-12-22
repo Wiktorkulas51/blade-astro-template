@@ -1,0 +1,24 @@
+---
+// Zespół: nagłówek ze zdjęciem wnętrza, portrety barberów, historia zakładu i opinie.
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/blade/PageHead.astro';
+import Barbers from '@components/blade/Barbers.astro';
+import TextRows from '@components/blade/TextRows.astro';
+import Reviews from '@components/blade/Reviews.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const { aboutPage } = getContent(getLocale(Astro));
+---
+
+<Layout title={aboutPage.seo.title} description={aboutPage.seo.description}>
+  <PageHead
+    title={aboutPage.title}
+    lead={aboutPage.lead}
+    crumbs={[{ label: aboutPage.label }]}
+    image={{ src: '/images/demo/interior-1.webp', alt: aboutPage.heroImage?.alt ?? '' }}
+  />
+  <Barbers showHead={false} />
+  <TextRows sections={aboutPage.sections} image={{ src: '/images/demo/interior-2.webp', alt: '' }} />
+  <Reviews />
+</Layout>
